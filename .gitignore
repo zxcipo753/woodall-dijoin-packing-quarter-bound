@@ -1,0 +1,7 @@
+*_LOCAL_ONLY*
+*.log
+*.aux
+*.out
+__pycache__/
+*.pyc
+.DS_Store

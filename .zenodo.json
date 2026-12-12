@@ -1,0 +1,28 @@
+{
+  "title": "A universal quarter bound for packing dijoins",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-13",
+  "version": "1.0.0",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "keywords": [
+    "Woodall's conjecture",
+    "dijoins",
+    "directed cuts",
+    "spanning-tree polytope",
+    "cycle space",
+    "arborescences",
+    "feedback arc sets"
+  ],
+  "description": "<p>Every finite unweighted digraph with a nonempty directed cut of minimum size t contains at least ceil(t/4) pairwise arc-disjoint dijoins. Parallel arcs are allowed. In particular, minimum directed cut size nine suffices for three disjoint dijoins without planarity or residue conditions.</p><p>For each root in a digraph with a 3-edge-connected underlying multigraph and t at least four, we assign one color to each directed cut according to the side avoiding the root. A bound on the weight outside a minimum spanning tree for two laminar families of shores yields fractional color reserves strictly greater than (t-1)/4 on the requested cuts. Cycle-space approximation, integral divergence rounding and paired rooted arborescences turn these reserves into disjoint dijoins. A potential shift lifts packings through mixed two-edge cuts.</p><p>When t is divisible by four, equality in the bound requires five disjoint three-edge shores of specified orientations in a reduced component for every root. A layered family shows that the coefficient 1/4 is asymptotically sharp for the fractional spanning-tree certificate with a prescribed root, even though these examples pack t dijoins. We also give a residual cut criterion for simultaneous realization of prescribed repeat classes in sink-regular bipartite digraphs.</p>"
+}
