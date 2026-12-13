@@ -61,10 +61,12 @@ its complementary filter. A \emph{dijoin} meets every dicut.
 
 When $D$ has a dicut, denote the minimum size of one by $\tau(D)$
 and the maximum number of pairwise disjoint dijoins by $\nu(D)$.
-We usually suppress $D$. A packing of size $k\ge1$ is equivalent
-to a coloring of the arcs with $k$ colors in which every dicut sees
-every color. Indeed, the unused arcs of a packing can receive arbitrary
-colors. In the absence of dicuts this coloring condition is vacuous.
+We usually suppress $D$. Taking a packing of size $k\ge1$ to be an
+indexed family of $k$ pairwise disjoint dijoins, such a packing is
+equivalent to a coloring of the arcs with $k$ colors in which every
+dicut sees every color. Indeed, the unused arcs of a packing can
+receive arbitrary colors, and in a dicut-free component empty classes
+satisfy the condition vacuously.
 
 Counting on a smallest dicut gives $\nu\le\tau$. Woodall~\cite{woodall}
 conjectured equality. The Lucchesi--Younger theorem~\cite{ly} exchanges
@@ -118,7 +120,9 @@ three at thirteen and nine, respectively.
 There is a further strict improvement in the comparison at multiples
 of six. Jafari's circular-flow estimate~\cite[Theorem~20]{jafari},
 combined with the same branching argument, gives
-$\floor{\tau/6}+1$ for $\tau\ge2$, hence three at twelve.
+$\floor{\tau/6}+1$ for $\tau\ge2$, hence three at twelve (a deduction
+also recorded publicly in December 2026 in the
+\emph{Graph-Theory-LLM-Proofs} repository).
 Indeed, for $\tau\ge3$ one can first eliminate mixed two-edge cuts
 by Lemma~\ref{lem:mixed}. In a resulting $3$-edge-connected component
 of order $n$, any partition into $j\ge2$ parts has at least $3j/2$
@@ -778,9 +782,9 @@ After $k(|V|-1)$ extensions the trees span and are arc-disjoint.
 \end{proof}
 
 \begin{lemma}[Rooted pairing]\label{lem:pair}
-In a weakly connected digraph, a red-blue coloring with at least
-$k$ requested arcs on every row for some root gives $k$ disjoint
-dijoins.
+In a weakly connected digraph, for any positive integer $k$, a
+red-blue coloring with at least $k$ requested arcs on every row for
+some root gives $k$ disjoint dijoins.
 \end{lemma}
 
 \begin{proof}
@@ -1016,23 +1020,24 @@ These dimensions agree by Euler's formula. Indeed, deleting
 nonbridge edges one by one merges two faces at each step until
 a tree with one face remains.
 
-A dicut indicator is a nonnegative tension. Every nonzero
-nonnegative circulation contains a directed circuit in its
-positive support, by following positive edges until a vertex
-repeats. Conversely the indicator of a directed circuit in the
-dual is a nonnegative primal tension. Its potentials can be
-taken integral by fixing one vertex at zero and integrating the
-integer differences along paths. Its upper levels decompose it
-into dicut indicators as in Lemma~\ref{lem:mixed}. A directed
-circuit is support-minimal among nonzero circulations on its
-arcs, since conservation forces equal values around it. It thus
-gives a single minimal dicut. Taking a directed circuit inside
-the support of a minimal dicut proves the converse. This
-argument includes dual loops and parallel edges.
+A dicut indicator is a nonnegative tension. Throughout this
+subsection a \emph{directed circuit} means a simple directed cycle,
+allowing a loop or a digon. Every nonzero nonnegative circulation
+contains a directed circuit in its positive support, by following
+positive edges until a vertex repeats. Conversely the indicator of a
+directed circuit in the dual is a nonnegative primal tension. Its
+potentials can be taken integral by fixing one vertex at zero and
+integrating the integer differences along paths. Its upper levels
+decompose it into dicut indicators as in Lemma~\ref{lem:mixed}. A
+directed circuit is support-minimal among nonzero circulations on its
+arcs, since conservation forces equal values around it. It thus gives
+a single minimal dicut. Taking a directed circuit inside the support
+of a minimal dicut proves the converse. This argument includes dual
+loops and parallel edges.
 
-It follows that $\tau$ is the directed girth of the dual, and a
-dijoin corresponds to a feedback arc set, a set meeting every
-directed circuit. In particular each circuit must see \emph{all}
+Whenever $D$ has a dicut, it follows that $\tau$ is the directed girth
+of the dual, and a dijoin corresponds to a feedback arc set, a set
+meeting every directed circuit. In particular each circuit must see \emph{all}
 colors. For three colors every union of two classes must be
 acyclic. Individual acyclicity is weaker, as shown by the colors
 $0,0,1$ around a directed triangle. In fact any loopless digraph
@@ -1096,7 +1101,12 @@ the polytope $P$ by
              &&(\varnothing\ne X\subsetneq S).
  \end{aligned}
 \]
-For each $t$ the indicator of $N(t)\subseteq X$ is supermodular.
+In the general framework of Abdi, Cornu\'ejols and
+Zlatin~\cite[Definition~4.7 and Theorem~4.8]{acz}, the existence of an
+abstract base partition satisfying~\eqref{eq:repeat} follows from
+base-polyhedron decomposition. We include a direct self-contained proof
+in the present three-color setting. For each $t$ the indicator of
+$N(t)\subseteq X$ is supermodular.
 If it holds for both sets it holds for their intersection and
 union, and if it holds for one it holds for their union. Thus
 $g$ is supermodular on intersecting pairs with proper union.
@@ -1166,14 +1176,16 @@ gives three integral points of $P$ summing to $\one_{L_4}$. Their
 supports give the required partition.
 
 \paragraph{One color at a time.}
-For a prescribed partition satisfying~\eqref{eq:repeat}, put
+For a prescribed partition $L_4=P_0\cup P_1\cup P_2$ into $r$-sets
+($|P_0|=|P_1|=|P_2|=r$) satisfying~\eqref{eq:repeat}, put
 $d_i(s)=1+\one_{P_i}(s)$ and write $d_i(X)=\sum_{s\in X}d_i(s)$.
-Each supply vector can be realized separately. Give source $s$
+As noted in~\cite[Remark~5.10]{acz} for unit capacities, each supply
+vector can be realized separately. Give source $s$
 exactly $d_i(s)$ slots and match sinks to adjacent slots. A set
 of sinks with union of neighbors $X$ is contained in $I(X)$.
 Its neighborhood therefore has at least its size by
 \eqref{eq:repeat} for nonempty proper $X$, and by the total
-$d_i(S)=|T|$ for $X=S$. Matching all sinks uses every slot.
+$d_i(S)=|S|+|P_i|=|S|+r=|T|$ for $X=S$. Matching all sinks uses every slot.
 
 For completeness, the neighborhood criterion used here and below
 follows by taking a maximum matching. From an unmatched left vertex
@@ -1199,7 +1211,8 @@ source still see every color, as does every sink. This construction
 controls neither the repeated colors nor~\eqref{eq:repeat}.
 
 \paragraph{Exact simultaneous test.}
-For a specified partition enumerate choices $F$ of one incidence
+For a specified partition $L_4=P_0\cup P_1\cup P_2$ into $r$-sets
+($|P_0|=|P_1|=|P_2|=r$), enumerate choices $F$ of one incidence
 per sink with supplies $d_0$. For each sink join its two remaining
 suppliers by an undirected edge, giving a multigraph $H_F$ on
 $S$, with a loop for two coincident suppliers. A simultaneous
@@ -1346,10 +1359,11 @@ how to choose a compatible partition in general.
 \subsection{Normalization and minimal counterexamples}\label{sec:normal}
 
 We give a direct reduction to the sink-regular setting of
-Section~\ref{sec:repeat} for the universal three-packing question.
-It also applies with planarity imposed. The reduction can enlarge
-the graph and change its residue parameter. Minimality will be
-used only after normalization.
+Section~\ref{sec:repeat} for the universal three-packing question
+(compare~\cite[Theorem~2.8]{acz} for a sink-regular reduction tracking
+the residue parameter). It also applies with planarity imposed. The
+reduction here can enlarge the graph and change its residue parameter.
+Minimality will be used only after normalization.
 
 \paragraph{Height two.}
 Start with a weakly connected loopless digraph with a dicut and
@@ -1467,12 +1481,14 @@ $n$ & $c$ & Inputs & Retained & Systems & Marked length & Unpaid length\\
 \end{center}
 The program compares Kruskal's tree with independently merged
 threshold components and checks lifetimes, the forbidden points,
-removal of marked components, unlabeled boundary edges,
-\eqref{eq:tree}--\eqref{eq:charge} and the refined estimate.
-An additional $4{,}238$ stress systems exercise, in particular,
-60 marks containing whole shores, 44 nested marks after those
-are set aside, 282 forbidden points and $5{,}262$ changes of
-exit. Three tests of the path construction in
+removal of marked components (including the ideal property, both cut
+bounds in~\eqref{eq:remove}, and the lower bound on unused boundary
+edges), \eqref{eq:tree}--\eqref{eq:charge} and the refined estimate.
+An additional $4{,}238$ stress trials (covering $2{,}210$ distinct
+ordered inputs, or $1{,}352$ ignoring row order) record, counted by
+trial occurrence, 60 marks containing whole shores, 44 nested marks
+after those are set aside, 282 forbidden points and $5{,}262$ changes
+of exit. Three tests of the path construction in
 Section~\ref{sec:strict}, with $g=4,5,8$ and root $t$, check
 the eight-packings and attain $g$ simultaneous eligible components
 above the first interval.
@@ -1480,8 +1496,10 @@ above the first interval.
 \paragraph{Rounding and packing.}
 For the forward orientation of $K_4$ and the three-vertex arc
 list $(01,10,21,20,02)$, the program uses unordered mixtures of
-two or three trees with repetition and three reserve choices
-per mixture. It searches for integral divergence in the boxes
+two or three trees with repetition and three reserve trials per
+mixture (among the $952$ mixtures on $K_4$, six complementary-tree
+mixtures repeat one reserve vector across two of the three trials).
+It searches for integral divergence in the boxes
 by enumerating chord shifts and solving tree coordinates from
 the leaves. Of $3{,}324$ trials, $2{,}791$ start the rounding
 step at nonintegral points and use $3{,}987$ cycle moves in
@@ -1491,11 +1509,12 @@ log-determinant minimization.
 
 There are 20 layered tree comparisons, for $p=2,3,4,6,8$ and
 $\ell=2,3,7,p^2$. On the two-stage graphs with $p=4,6$, the
-program checks explicit tree mixtures and reserves, rounds
-supplied points, builds both lists of branchings and pairs
-them. The dijoin sizes are $(6,3,3)$ at minimum nine and
-$(7,4,3,3)$ at minimum thirteen. The tests use both dicut
-enumeration and reachability with reverse copies.
+program checks explicit even-marginal tree mixtures and reserves
+satisfying the reserve identity by construction, rounds supplied
+points, builds both lists of branchings and pairs them. The dijoin
+sizes are $(6,3,3)$ at minimum nine and $(7,4,3,3)$ at minimum
+thirteen. The tests use both dicut enumeration and reachability with
+reverse copies.
 
 \paragraph{Contractions and prescribed repeats.}
 Among all $2^{12}$ loopless simple digraphs on four labeled

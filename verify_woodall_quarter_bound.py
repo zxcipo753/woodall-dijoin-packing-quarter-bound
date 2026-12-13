@@ -228,15 +228,20 @@ def check_point(edges, tau, shore, row, marks):
         raise RuntimeError("multiple exhausted marks")
     top = [q for q in inner if not any(q != u and q & u == q for u in inner)]
     rem = shore
+    total_paid = 0
     for q in top:
         rem &= ~q
         paid = sum(q >> edges[e][0] & 1 for e in row)
+        total_paid += paid
         if sum(z & q == z for z, _ in marks) >= paid:
             raise RuntimeError("no free edge under a maximal mark")
     if not rem or cut(edges, rem)[1]:
         raise RuntimeError("removal did not leave an ideal")
-    if len(cut(edges, rem)[0]) < tau:
+    rem_out = len(cut(edges, rem)[0])
+    if rem_out < tau:
         raise RuntimeError("smaller dicut found by removal")
+    if rem_out > len(row) - total_paid + len(top):
+        raise RuntimeError("removal exceeded boundary upper bound")
     if len(marks) > 1 + len(row) - tau:
         raise RuntimeError("too many marks at one point")
     return (len(marks) - len(inner), len(inner) - len(top))
@@ -1093,7 +1098,7 @@ def controls():
            e, TARGET, POT[:2])
     reject("constant separator", "potential does not separate", potential_certificate,
            e, TARGET, ((0, 0, 0),)*3)
-    if len(names) != len(messages) or len(names) < 50:
+    if len(names) != len(messages) or len(names) != 78:
         raise RuntimeError("insufficient semantic controls")
     print("distinct named semantic negative controls rejected", len(names))
 
