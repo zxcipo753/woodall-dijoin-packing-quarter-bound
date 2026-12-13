@@ -6,5 +6,6 @@ __pycache__/
 *.pyc
 .DS_Store
 release/
-*_LOCAL_ONLY*
 POSTPUB*
+.lake/
+lean/.lake/

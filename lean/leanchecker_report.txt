@@ -1,0 +1,6 @@
+WoodallQuarter leanchecker --from-export
+Lean v4.35.0
+Export SHA-256: ec114400aeea9165578f5c1b768784e993eaa1d83d59b07e369579c476d93fa6
+Exit code: 0
+Seconds: 35.17
+Lean default kernel accepts the solution
