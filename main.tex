@@ -10,6 +10,7 @@
 \raggedbottom
 \setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=4pt}
 \newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
 \newtheorem{lemma}{Lemma}
 \newtheorem{proposition}[lemma]{Proposition}
 \newcommand{\one}{\mathbf{1}}
@@ -33,18 +34,19 @@
 \maketitle
 
 \begin{abstract}
-A dijoin is a set of arcs meeting every nonempty directed cut.
-We prove that every finite digraph of minimum directed cut size $\tau$
-contains $\ceil{\tau/4}$ pairwise arc-disjoint dijoins. In particular,
-nine arcs in every directed cut suffice for three dijoins. We assign
-each cut a color according to the position of a root and reserve
-fractional amounts of the two colors outside a random spanning tree.
-The key estimate charges components with three boundary edges in
-a minimum spanning tree computation to two laminar families of
-directed cuts. Cycle-space approximation and rooted branchings turn
-the reserves into a packing. We give a necessary condition for equality
-in the bound when $4\mid\tau$ and show that the coefficient $1/4$ is
-asymptotically sharp for the fractional certificate with a prescribed root.
+A dijoin meets every nonempty directed cut. We prove that a finite
+digraph of minimum directed cut size $\tau$ has at least
+$\ceil{\tau/4}$ pairwise arc-disjoint dijoins. Thus nine arcs in
+each directed cut suffice for three dijoins. We reserve two colors
+on the complement of a random spanning tree, asking for just one
+color on each cut according to the position of a root. The main
+step bounds the cost of the tree by charging components with
+three boundary edges to two laminar families of cuts. A loss in
+this count forces a minimum directed cut to separate the tails
+of two exits of such a component. We also show that for each
+fixed $\tau\ge4$ the best choice of root can leave the fractional
+reserve arbitrarily close to $\tau/4$, even in acyclic digraphs
+with $\tau$ disjoint dijoins.
 \end{abstract}
 
 \section{Directed cuts and the quarter bound}
@@ -74,7 +76,7 @@ the roles of these two families, equating the minimum size of a dijoin
 with the maximum number of disjoint dicuts. Our result concerns the
 packing direction proposed by Woodall.
 
-\begin{theorem}[Theorem A]\label{thm:A}
+\begin{theorem}\label{thm:A}
 Every finite unweighted digraph with at least one dicut satisfies
 \[
                     \nu(D)\ \ge\ \ceil{\tau(D)/4}.
@@ -82,96 +84,65 @@ Every finite unweighted digraph with at least one dicut satisfies
 In particular, $\tau(D)\ge9$ implies $\nu(D)\ge3$.
 \end{theorem}
 
-There is no planarity or residue hypothesis. The classical
-strong-orientation argument gives the additional bound $\nu\ge2$
-for $\tau\ge2$ (Section~\ref{sec:branchings}). Woodall's equality
-remains open, as does the implication $\tau=3\Rightarrow\nu\ge3$,
-even for planar digraphs. Theorem~A leaves the general three-packing
-question for minima from three through eight unresolved.
+A strong orientation gives $\nu\ge2$ for $\tau\ge2$
+(Section~\ref{sec:branchings}). Theorem~\ref{thm:A} leaves
+$3\le\tau\le8$ for three dijoins, including the planar case
+at $\tau=3$.
 
-\subsection*{Comparison with earlier bounds}
+\subsection*{From proportional bounds to one demand per cut}
 
-Schrijver~\cite{sch82} and Feofiloff and Younger~\cite{fy} obtained
-exact packing results under the hypothesis that each source reaches
-each sink in the acyclic digraph. Abdi, Cornu\'ejols and
-Zlatin~\cite{acz} proved that for $\tau\ge k\ge2$ one can remove a
-dijoin leaving at least $k-1$ arcs of each dicut. Splitting the
-remainder into dijoins is a further requirement. Their
-Theorem~6.10 gives three disjoint dijoins for $\tau\ge3$ when
-\[
- \rho(3,D)=\frac13\sum_{v\in V}
-       \bigl((d^+(v)-d^-(v))\bmod 3\bigr)\le3,
-\]
-where residues lie in $\{0,1,2\}$ and degrees refer to singleton sets.
+Cornu\'ejols, Liu and Ravi~\cite[Theorems~1 and~3]{clr} proved a
+general bound of $\floor{\tau/6}$, with a polynomial-time algorithm.
+They combine a nowhere-zero flow with Edmonds' branchings~\cite{edmonds}.
+Orient the underlying edges to support a circulation of magnitudes
+in $[1,q-1]$. Conservation on a cut with $x$ edges one way and
+$y$ the other gives $x\le(q-1)y$ and $y\le(q-1)x$. Color an arc
+according to whether it agrees with this orientation. On a dicut
+$C$ there are at least $|C|/q$ arcs of \emph{each} color. For
+$\tau\ge2$ the graph has no bridge, so Seymour~\cite{seymour}
+allows $q=6$. Retaining the ceiling in the branching step gives
+$\ceil{\tau/6}$ in general and, using a four-flow, $\ceil{\tau/4}$
+in the plane~\cite{pw}.
 
-For general digraphs, Cornu\'ejols, Liu and Ravi~\cite{clr} used
-nowhere-zero flows and Edmonds' branchings~\cite{edmonds} to obtain
-$\floor{\tau/6}$ disjoint dijoins. To see the role of six, orient the
-underlying edges so as to support a circulation with magnitudes in
-$[1,q-1]$. If a cut has $x$ edges one way and $y$ the other, conservation
-gives $x\le(q-1)y$ and $y\le(q-1)x$. Thus agreement and disagreement
-with the original directions each occur at least $|C|/q$ times on
-every dicut $C$. For $\tau\ge2$ there is no bridge, and Seymour's
-theorem~\cite{seymour} allows $q=6$. Keeping the integer ceiling in
-the rooted branching argument, Peng and Wu~\cite{pw} obtained
-$\ceil{\tau/6}$ in general and $\ceil{\tau/4}$ in the plane, giving
-three at thirteen and nine, respectively.
+A circular flow with $q<6$ improves the comparison at multiples
+of six. For a connected bridgeless graph, Jafari~\cite[Theorem~20]{jafari}
+shows that the circular flow number satisfies
+$F_c\le2+2/(\tau_f-1)$, where $\tau_f$ is the minimum, over
+partitions into $j\ge2$ parts, of the number of edges between
+parts divided by $j-1$. For $\tau\ge3$ first eliminate mixed
+two-edge cuts by Lemma~\ref{lem:mixed} in each weak component with
+a dicut. In the resulting $3$-edge-connected graph each partition
+has at least $3j/2$ edges between parts, so $\tau_f>3/2$. Thus
+one may take $q<6$. The integral color counts give
+$\floor{\tau/6}+1$ disjoint dijoins by Lemmas~\ref{lem:pair}
+and~\ref{lem:mixed}, hence three at twelve. The bound holds trivially at $\tau=2$.
+This deduction also appears in~\cite{flowcalc}. Theorem~\ref{thm:A} gives three at
+nine. Our proof is existential.
 
-There is a further strict improvement in the comparison at multiples
-of six. Jafari's circular-flow estimate~\cite[Theorem~20]{jafari},
-combined with the same branching argument, gives
-$\floor{\tau/6}+1$ for $\tau\ge2$, hence three at twelve (a deduction
-also recorded publicly in December 2026 in the
-\emph{Graph-Theory-LLM-Proofs} repository).
-Indeed, for $\tau\ge3$ one can first eliminate mixed two-edge cuts
-by Lemma~\ref{lem:mixed}. In a resulting $3$-edge-connected component
-of order $n$, any partition into $j\ge2$ parts has at least $3j/2$
-edges between parts. The minimum ratio of this count to $j-1$
-is at least $3n/(2(n-1))>3/2$. This is the partition parameter
-$\tau_f$ in the estimate $F_c\le2+2/(\tau_f-1)$ for the circular
-flow number. Thus one may use some $q<6$, and every color count
-above is strictly greater than $\tau/6$. Lemmas~\ref{lem:pair}
-and~\ref{lem:mixed} give the assertion, with the case $\tau=2$
-immediate. For comparison, the non-strict six-flow count allows a
-split of two against ten on twelve edges.
-
-A uniform proportional requirement on both colors of every dicut
-is particularly restrictive. As observed in~\cite{pw}, a universal
-proportion $1/5$ for $\tau\ge2$ would imply Tutte's five-flow
-conjecture. In the incidence digraph of a connected bridgeless
-loopless graph with edges, make the vertices sources and the edges
-sinks. Each sink must receive both colors. Orient its edge from the
-red supplier to the blue one. A set of sources together with all
-internal edge sinks tests precisely the two directional counts of
-the corresponding cut. The resulting inequalities are the cut
-conditions for a circulation with bounds $1$ and $4$.
-We use only an absolute demand, with one requested color per cut.
-
-The availability of all arcs matters here. Schrijver's
-counterexample~\cite{sch80} to the weighted conjecture of Edmonds
-and Giles allows arcs of capacity zero. For two available arcs
-required on every dicut, the strong-orientation and cosigning
-results of Abdi, Dalirrooyfard and Neuwohner~\cite{adn25,adn26}
-give two disjoint available dijoins under additional support
-hypotheses, including connected spanning support and, in the
-plane, connected support that need not span. Disconnecting the
-support by removing a first dijoin can defeat such an approach
-even in the plane~\cite{pw}. We make no extension to arbitrary
-unavailable arcs.
+There is an obstacle to improving the proportion on every cut.
+As observed in~\cite{pw}, a universal proportion $1/5$ for
+$\tau\ge2$ would imply Tutte's five-flow conjecture. Make the
+vertices of a connected bridgeless loopless graph with edges the
+sources of its incidence digraph and the edges its sinks.
+Every dicut has at least two arcs, by bridgelessness or the
+omission of an internal edge sink. Each sink must receive both
+colors. Orient its edge from the red supplier to the blue one.
+A source set together with all its internal edge sinks tests the
+two directional counts of the corresponding cut. By the integral circulation theorem these inequalities suffice
+for a flow with bounds $1$ and $4$. We ask for an absolute number
+of arcs of just one color per cut.
 
 \subsection*{The rooted problem}
 
-In a weakly connected digraph fix a vertex $o$. Let $\cR$ consist
-of the ideal shores avoiding $o$, and $\cB$ of the filter shores
-avoiding $o$. A \emph{row} $U$ requests red on $C(U)$ if
-$U\in\cR$ and blue if $U\in\cB$. Every dicut has such a row by
-taking the side away from $o$. For an edge vector $z$ put
-$z(F)=\sum_{e\in F}z_e$. The spanning-tree polytope $\mathcal T(G)$
-is the convex hull of the incidence vectors of spanning trees of $G$.
+In a weakly connected digraph fix a root $o$. The ideal shores avoiding $o$ form the red
+\emph{rows} $\cR$, the filter shores avoiding $o$ the blue rows
+$\cB$. Each dicut requests the color of its row, the side away
+from $o$. Write $z(F)=\sum_{e\in F}z_e$ and let $\mathcal T(G)$
+be the convex hull of the incidence vectors of spanning trees of $G$.
 
-\begin{theorem}[Theorem B]\label{thm:B}
-Suppose $D$ is weakly connected, $G$ is $3$-edge-connected, and
-$D$ has a dicut with minimum dicut size $\tau\ge4$. For every
+\begin{theorem}\label{thm:B}
+Suppose $D$ has minimum dicut size $\tau\ge4$ and its underlying
+multigraph $G$ is $3$-edge-connected. For every
 root $o$ there are $p\in\mathcal T(G)$ and $a,b\ge0$ such that
 \begin{equation}\label{eq:reserve}
  \begin{aligned}
@@ -184,56 +155,80 @@ There is a red-blue coloring with at least $\ceil{\tau/4}$ arcs
 of the requested color on each row.
 \end{theorem}
 
-The point of using a tree distribution is that the interval
-$[a_e,1-b_e]$ then has length $p_e$. These lengths suffice to
-choose a point of integral divergence in the product of the
-intervals. Rounding along cycles preserves all the row sums.
-The final conversion to a packing uses the two lists of rooted
-branchings from~\cite{clr,pw}.
+The interval $[a_e,1-b_e]$ has length $p_e$. These lengths allow
+a simultaneous choice of edge values with integral divergence.
+Cycle rounding then preserves every directed cut sum. Red reverse
+arcs help a root reach the ideals, and blue reverse arcs help the
+filters reach the root. This is the rooted form~\cite{pw} of the
+branching argument of~\cite{clr}.
 
-The difficulty lies in paying for the tree. A shore with two arcs
-leaving and one entering makes no request of either color, yet
-every tree must cross it. There may be many such shores, nested
-inside one another. We account for them by using the direction
-with two exits to select one of two laminar families of rows.
-The small loss in~\eqref{eq:reserve} occurs when a shore with
-three boundary edges contains a whole row. Keeping track of this
-event gives the following refinement.
+The difficulty is to leave enough capacity after paying for the
+tree. In a minimum spanning tree computation, a component with
+two exits and one entrance falls one endpoint short of the four
+needed for a quarter bound. Its boundary makes no color
+request. To charge it to a directed cut we choose one exit that
+controls the heads of both. At a cut receiving several charges
+we remove the corresponding pieces of its shore. Each removal
+saves boundary arcs, unless the entire shore disappears. Examining
+when this exception actually costs a unit gives a structural
+condition at multiples of four.
 
-\begin{theorem}[Theorem C]\label{thm:C}
-Suppose $D$ has a dicut, $\tau\ge4$, $4\mid\tau$ and
-$\nu\le\tau/4$. There is a weak component of minimum dicut size
-$\tau$ which, after elimination of mixed two-edge cuts as in
-Lemma~\ref{lem:mixed}, has the following property for every root
-$o$. There are five pairwise disjoint shores $Q$, each with
-$|Q|\ge2$ and $|C(Q)|=3$. Each satisfies one of the following.
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item Two arcs leave $Q$, and $Q$ contains a source strongly
-connected component avoiding $o$.
-\item Two arcs enter $Q$, and $Q$ contains a sink strongly
-connected component avoiding $o$.
-\end{enumerate}
+\begin{theorem}\label{thm:C}
+Suppose $D$ has a dicut, $4\mid\tau$, $\tau\ge4$ and
+$\nu\le\tau/4$. In some weak component of minimum dicut size
+$\tau$, eliminate mixed two-edge cuts as in Lemma~\ref{lem:mixed}.
+For every root $o$ of the reduced digraph there are five pairwise
+disjoint shores $Q$ with $|C(Q)|=3$ having the following property.
+
+For each $Q$, reverse the digraph if necessary so that two arcs
+leave $Q$. In this orientation there is an ideal
+$\varnothing\ne I\subsetneq Q$ avoiding $o$ with $|C(I)|=\tau$
+and containing the tail of exactly one of the two exits of $Q$.
 \end{theorem}
 
-Here a source or sink component refers to the condensation of the
-reduced digraph. It is the strong component that must avoid $o$.
-The five shores may depend on $o$. Each opposite shore also has
-at least two vertices since it contains the other four shores.
-Thus a $3$-edge-connected input admitting at most four disjoint
-three-edge shores with at least two vertices on each side has
-$\nu\ge\tau/4+1$ at multiples of four. In particular, a failure
-of three-packing at minimum at least eight would have minimum
-exactly eight and would satisfy Theorem~C.
+In particular $|Q|\ge2$ and the two exit tails are distinct.
+Following predecessors in the condensation inside $I$ finds
+a source strong component avoiding $o$, a sink component in the
+original orientation if we reversed. The five shores can depend
+on the root. Each opposite shore contains the other four.
+Thus for $4\mid\tau$ a $3$-edge-connected input with at most
+four disjoint three-edge shores having at least two vertices on
+each side packs at least $\tau/4+1$ dijoins. A failure to pack
+three when $\tau\ge8$ forces $\tau=8$ and the configuration of Theorem~\ref{thm:C}.
 
-Sections~\ref{sec:dual}--\ref{sec:rounding} prove Theorem~B.
-Section~\ref{sec:branchings} proves Theorems~A and~C.
-Section~\ref{sec:limit} determines the asymptotic coefficient of
-the fractional bound for a specified root. Section~\ref{sec:three}
-examines the remaining three-color problem separately.
+\subsection*{Scope and related results}
 
+Schrijver~\cite[Theorem~4]{sch82} and Feofiloff and Younger~\cite{fy}
+obtained exact packing results when each source reaches each sink
+in the acyclic digraph. Abdi, Cornu\'ejols and Zlatin~\cite[Theorems~4.13
+and~6.10]{acz} show that for $\tau\ge k\ge2$ one can remove a
+dijoin leaving at least $k-1$ arcs of every dicut. They also give
+three disjoint dijoins for $\tau\ge3$ when
+\[
+ \rho(3,D)=\tfrac13\sum_{v\in V}
+       \bigl((d^+(v)-d^-(v))\bmod 3\bigr)\le3,
+\]
+where residues lie in $\{0,1,2\}$ and degrees refer to singletons.
+Splitting a remainder into dijoins requires care. Schrijver's
+counterexample~\cite{sch80} to the weighted conjecture of Edmonds
+and Giles permits unavailable arcs. When each dicut has at least
+two available arcs, Abdi, Dalirrooyfard and Neuwohner
+\cite[Theorem~2]{adn25} give two available dijoins if all bridges
+of the available subgraph belong to at most one weak component.
+See also their planar proof for connected, possibly nonspanning
+support~\cite[Theorem~1.4]{adn26}. Removing a first dijoin can
+defeat these support conditions even in the plane~\cite{pw}.
+
+Sections~\ref{sec:dual}--\ref{sec:rounding} prove Theorem~\ref{thm:B}.
+Section~\ref{sec:branchings} proves Theorems~\ref{thm:A} and~\ref{thm:C}.
+Section~\ref{sec:limit} measures the cost of the fractional tree
+condition, including when the root can be chosen freely.
+Appendix~\ref{sec:three} treats three-color formulations independently.
+
+\clearpage
 \section{The fractional problem and its dual}\label{sec:dual}
 
-Assume the hypotheses of Theorem~B. Consider all triples
+Assume the hypotheses of Theorem~\ref{thm:B}. Consider all triples
 $(p,a,b)$ with $p\in\mathcal T(G)$, $a,b\ge0$ and $a+b=\one-p$.
 The vectors of row values $a(C(U))$ for $U\in\cR$ and $b(C(U))$
 for $U\in\cB$ form a nonempty compact convex set $K\subseteq\RR^m$,
@@ -268,22 +263,15 @@ laminar.
 \end{lemma}
 
 \begin{proof}
-Every weighted maximum for $L=1$ bounds $h$ from above. In the
-other direction, the set $K-\RR^m_+$ is closed by compactness of
-$K$. For $t>h$, the point $t\one$ lies outside this convex set.
-Let $v$ be a nearest point, which exists by restriction to a
-sufficiently large closed ball. Differentiating the squared
-distance along the segment from $v$ to any point $u$ of the set
-gives
-\[
-       z\cdot(u-v)\le0,\qquad z=t\one-v\ne0 .
-\]
-Downward closure gives $z\ge0$. Since
-$z\cdot v=z\cdot(t\one)-\|z\|^2$, normalizing $z$ to sum one gives
-masses whose weighted maximum is strictly below $t$. Let $t$
-decrease to $h$. The mass simplex is compact and $B(w)$ is
-continuous, being a maximum of finitely many tree-complement
-weights. This proves the equality and attainment.
+For $L=1$ the weighted average of the rows is at least their
+minimum. Conversely, if $t>h$, the compact convex set $K$ is
+disjoint from the closed orthant $t\one+\RR^m_+$. Strictly
+separate them by a linear functional, larger on the orthant.
+Its coefficients must be nonnegative since the orthant is
+unbounded in each positive coordinate direction. Normalizing
+them to sum one gives $B(w)<t$. The mass simplex is compact and
+$B$ is continuous, being a maximum of finitely many tree-complement
+weights. This proves equality and attainment.
 
 Average all spanning trees to obtain $p$. Each edge can be
 omitted from some tree because there is no bridge. Thus
@@ -311,7 +299,7 @@ gives laminarity, meaning that two sets are disjoint or nested.
 
 \section{Charging three-edge boundaries}\label{sec:charging}
 
-Keep the hypotheses on $D$ and $G$ from Theorem~B. We now allow
+Keep the hypotheses on $D$ and $G$ from Theorem~\ref{thm:B}. We now allow
 any total mass $L>0$, with connected positive shores laminar
 separately in each family as in Lemma~\ref{lem:dual}. No relation
 between the two laminar families is assumed. To measure the excess
@@ -335,219 +323,172 @@ For every such system of masses,
 \end{lemma}
 
 \begin{proof}
-For $0<t\le M$ take the spanning subgraph consisting of the edges
-with $w_e<t$. Let $n_t$ be its number of components, $h_t$ the
-number of these components with boundary of size three in $G$,
-and $m_t$ the number of edges of weight at least $t$. The last
-count includes edges internal to the components. Write
-$H=\int_0^M h_t\,dt$. All integrals over levels are finite sums
-over the intervals between consecutive distinct weights, starting
-at zero.
+First take integer masses. Think of a row of mass $j$ as $j$
+separate copies, each with the same boundary. For each integer
+$1\le t\le M$ take the spanning subgraph of edges of weight
+strictly below $t$. Write $n_t$ for its number of components,
+$h_t$ for the number with boundary size three in $G$, and $m_t$
+for the number of edges of weight at least $t$, including those
+internal to the components. Put $H=\sum_{t=1}^M h_t$.
 
-Every tree needs at least $n_t-1$ edges of weight at least $t$.
-Kruskal's rule, adding edges in nondecreasing order whenever they
-join different components, gives equality at every level. Indeed,
-after processing all weights below $t$ the chosen forest spans
-each of the $n_t$ components. Integrating the numbers of edges
-of weight at least $t$ gives
+A tree needs at least $n_t-1$ edges of weight at least $t$.
+Kruskal's rule attains equality simultaneously at all levels,
+since the forest chosen before level $t$ spans each component
+of the light edges. Summing over levels gives
 \[
- \min_T w(T)=\int_0^M(n_t-1)\,dt,\qquad
- B(w)=\int_0^M(m_t-n_t+1)\,dt .
+ W=\sum_t m_t,\qquad B(w)=\sum_t(m_t-n_t+1).
 \]
-When $n_t\ge2$, every component has at least three boundary edges.
-Summing their boundary sizes counts each edge between components
-twice, so $2m_t\ge4n_t-h_t$. For $n_t=1$ we have $h_t=0$ and
-$m_t\ge1$ since $t\le M$. Thus in both cases
-$2m_t-4n_t+4\ge2-h_t$. As $W=\int_0^M m_t\,dt$, it follows that
+If $n_t\ge2$, each component has at least three boundary edges.
+Counting endpoints gives $2m_t\ge4n_t-h_t$. If $n_t=1$, then
+$h_t=0$ and $m_t\ge1$. Thus, with $J_t=2m_t-4n_t+4+h_t$,
 \begin{equation}\label{eq:threshold}
-                       4B(w)\ge2W-H+2M .
+ 4B(w)=2W-H+\sum_t J_t,\qquad
+ J_t\ge\begin{cases}4& n_t\ge2,\\2& n_t=1.\end{cases}
 \end{equation}
-The only possible loss from components of boundary size less than
-four is $H$. We shall show that
+This isolates the cost of three-edge boundaries. We prove
 \begin{equation}\label{eq:charge}
-                       H\le S_R+S_B+D_0+L .
+                         H\le S_R+S_B+D_0+L .
 \end{equation}
 
-\subsection{Choosing an exit and marking row intervals}\label{sec:pay}
+\subsection{One mark for each component at each level}\label{sec:pay}
 
-Increasing $t$ only merges components, so all the components arising
-over the levels form a laminar family. Each component $Q$ counted
-in $H$ occurs for an interval $(l_Q,u_Q]$ of positive length.
-We call this interval its lifetime. Every boundary edge has weight
-at least $u_Q$, and if $P\subsetneq Q$ are two such components then
-$u_P\le l_Q$. Indeed $P$ must have merged by the time $Q$ appears.
-Each $Q$ is connected, and $\tau\ge4$ rules out all three boundary
-arcs having the same direction across $Q$.
+Each occurrence $(Q,t)$ counted by $H$ has a mixed boundary,
+since $\tau\ge4$. Assign it to red if two arcs leave $Q$, to blue
+if two enter. Reverse the digraph for blue, so the blue rows
+become ideals and the same argument applies. We describe red.
 
-Assign a component with two exits to red. Assign one with two
-entrances to blue and reverse the digraph when treating blue.
-In the reversed graph blue filters are ideals and the assigned
-components have two exits. It suffices to describe the red
-construction. Represent each positive red ideal $U$ by its own
-interval of length $\lambda_U$, with all these intervals disjoint.
-A point of such an interval always refers to that particular ideal.
-We will place marks on finite unions of subintervals, using
-half-open intervals to resolve endpoints.
+Let $f=xy$ and $g=x'y'$ be the exits of $Q$. We can name them
+so that every positive red ideal crossed by $f$ excludes both
+$y$ and $y'$. Otherwise some such ideal contains $y'$ and another
+crossed by $g$ contains $y$. Neither contains the other, yet both
+contain $x'$ by the ideal property. This contradicts laminarity.
+Coincident heads cause no exception.
 
-Let $f=xy$ and $g=x'y'$ be the two exits of a red component $Q$.
-We may name them so that
-\[
- \text{every positive red ideal crossed by $f$ excludes both $y$ and $y'$.}
-\]
-Otherwise there is a positive ideal crossed by $f$ containing $y'$
-and another crossed by $g$ containing $y$. The first excludes $y$,
-the second excludes $y'$, so neither contains the other. Both contain
-$x'$, the first because $x'$ is a predecessor of $y'$ and the
-second because $g$ crosses it. This contradicts laminarity. The
-choice also works when the heads coincide.
+The choices available on $f$ are the $r_f$ copies of rows crossed
+by $f$ and $w_f-r_f$ additional places private to this edge and
+color. Hence there are exactly $w_f$ choices. A row copy is shared
+by all edges of its boundary. At increasing levels $t$, mark one
+choice with $(Q,f)$. Forbid any choice already marked by a red
+component containing $x$, whatever exit it used.
 
-Process the red components in order of inclusion, descendants
-first. For $Q$ and its chosen exit $f=xy$, the intervals of the
-ideals crossed by $f$ have total length $r_f$. In this pool we
-want to mark points of total length
-\[
-                 d_Q=\max\{0,\min\{u_Q,r_f\}-l_Q\}
-\]
-with the label $(Q,f)$, once per selected point. Forbid any point
-already marked by \emph{any} earlier red component containing $x$,
-regardless of its chosen edge. All those earlier components meet
-$Q$ at $x$ and form a chain of proper descendants. Their lifetimes
-are disjoint in $(0,l_Q]$, and each placed at most its lifetime
-in marks. The forbidden part of the pool therefore has length at
-most $l_Q$. This leaves the required $d_Q$ available. One can take
-the available subintervals in a fixed order, cutting the last one
-as needed.
+The rule always succeeds. At each earlier level just one component
+contains $x$, and it placed at most one mark. Other components at
+the present level are disjoint from $Q$. Thus at most $t-1$ choices
+are forbidden, while $w_f\ge t$ because $f$ leaves a component of
+the light edges. A private place can never be reused, since all
+components using it contain the same tail. In the two directions
+together the number of private places is
+$\sum_e((w_e-r_e)+(w_e-s_e))=D_0$.
 
-The unpaid length $u_Q-l_Q-d_Q$ is the part of the lifetime
-above $r_f$. All red components choosing the same edge $f$ contain
-its tail, so their lifetimes are disjoint in $(0,w_f]$. The sum
-of their unpaid lengths is at most $w_f-r_f$. After reversal the
-corresponding bound for blue is $w_f-s_f$. Summing over all edges
-and both directions bounds the combined unpaid length by $D_0$.
+\subsection{What a marked row pays for}\label{sec:count}
 
-\subsection{Counting all marks at a point}\label{sec:count}
-
-Fix a point of the interval of a red ideal $U$. For each component
-$Q$ marked there, its labeled edge leaves $U$ with tail in $Q$,
-and both exits of $Q$ have heads outside $U$. Two consequences
-will be used.
+Fix one copy of a red ideal $U$. Components over all levels are
+laminar since increasing the level only merges them. At this copy
+a component cannot occur twice. More generally, a marked ancestor
+cannot use a tail in a marked descendant, by the prohibition.
+Every marked $Q$ meets $U$ and both its exits have heads outside
+$U$. Consequently
 \begin{enumerate}[label=\textup{(\roman*)}]
-\item $U\cap Q$ is nonempty and sends no arc to $U\setminus Q$.
-\item At least two edges of $C(U)$ have tails in $Q$. If both exit
-tails lie in $U$, the exits suffice. Otherwise $Q$ meets both sides
-of $U$. A path in $Q$ between the two tails contains an internal
-edge crossing $U$, directed out of $U$ since $U$ is an ideal.
-This edge is distinct from the labeled exit.
+\item no arc goes from $U\cap Q$ to $U\setminus Q$,
+\item at least two edges of $C(U)$ have tails in $Q$.
 \end{enumerate}
+For (ii), if both tails lie in $U$ take the exits. Otherwise an
+undirected path within $Q$ between the tails has an internal
+edge crossing $U$. It leaves $U$ and differs from the chosen exit.
 
-At most one mark at the point has a component containing all of
-$U$. Two such components would be nested and the larger one's
-chosen tail, being in $U$, would be in the smaller one. The
-earlier mark would have forbidden the later one. Set this possible
-single mark aside. This exception is needed because removing all
-of $U$ would leave no dicut to which we could apply the minimum
-size bound.
-
-Let $Q_1,\dots,Q_j$ be the inclusion-maximal remaining marked
-components. They are disjoint and cannot cover $U$. No one of
-them contains $U$, and if several covered $U$, property (i) would
-exclude all arcs between their nonempty intersections with $U$.
-This would disconnect $G[U]$. Consequently
+At most one marked component contains all of $U$. Two would be
+nested, and the larger one's chosen tail would belong to the
+smaller. Set aside this possible mark. Let $Q_1,\ldots,Q_j$ be
+the maximal remaining marked components. They are disjoint and
+cannot cover $U$. No one contains it, and if several covered it,
+(i) would disconnect $G[U]$. Thus
 \[
-                U'=U\setminus\bigcup_{i=1}^j Q_i
+ I=U\setminus\bigcup_{i=1}^j Q_i
 \]
-is a nonempty proper set. It is an ideal, since no arc enters $U$
-and (i) excludes any arc entering $U'$ from the removed part.
-This also covers $j=0$. Put
-\[
-             m_i=|\{e\in C(U):\tail(e)\in Q_i\}|.
-\]
-Passing to $U'$ loses $\sum_i m_i$ old boundary arcs and adds at
-most $j$ new ones, as each $Q_i$ has just one entrance. We obtain
+is nonempty and is an ideal by (i), also when $j=0$.
+If $m_i$ edges of $C(U)$ have tails in $Q_i$, removing these
+pieces loses $\sum_i m_i$ boundary arcs and adds at most $j$,
+one per entrance. Hence
 \begin{equation}\label{eq:remove}
-              |C(U)|-\tau\ \ge\ \sum_{i=1}^j(m_i-1).
+             \sum_{i=1}^j(m_i-1)\le |C(U)|-|C(I)|
+                                 \le |C(U)|-\tau .
 \end{equation}
 
-For each $i$ we must count the marks of \emph{all} components
-contained in $Q_i$, including those nested inside others. Their
-labeled tails are distinct. Two components using the same tail
-would be comparable and the later mark would have been forbidden.
-Choose an inclusion-minimal marked $P\subseteq Q_i$ at this point.
-By (ii), at least two edges of $C(U)$ have tails in $P$. Only
-the mark of $P$ itself can use a tail in $P$. A proper marked
-descendant would violate minimality, a marked ancestor using such
-a tail would violate the prohibition, and every incomparable
-component is disjoint from $P$. Hence at least one of the $m_i$
-edges is unlabeled, even if the two edges just found are parallel.
-There are at most $m_i-1$ marks within $Q_i$.
+This also pays for the marks \emph{nested} under each $Q_i$.
+Map each such mark to its chosen edge in $C(U)$.
+This map is injective, since components sharing a tail are
+comparable and the later one could not use that tail.
+Choose a minimal marked $P\subseteq Q_i$. At
+least two boundary edges have tails in $P$ by (ii), but only
+$P$ itself can label one of these edges. A marked descendant is
+excluded by minimality and an ancestor cannot use a tail in $P$.
+Even for parallel edges, at least one of the $m_i$ edges remains
+unlabeled. This gives at most $m_i-1$ marks in $Q_i$, including
+its own.
 
-By~\eqref{eq:remove}, restoring the mark set aside gives at most
-$|C(U)|-\tau+1$ marks at this point. Integrating over the red
-intervals bounds the red marked length, counted with multiplicity,
-by $S_R+\sum_U\lambda_U$. The reversed argument gives at most
-$S_B+\sum_U\mu_U$ for blue. Adding the unpaid length proves
-\eqref{eq:charge}. Substitution into~\eqref{eq:threshold} and the
-identity $S_R+S_B+D_0=2W-\tau L$ prove~\eqref{eq:tree}.
+Restoring the possible extra mark gives at most $|C(U)|-\tau+1$
+marks on the copy. Summing over the copies in both colors and
+adding the private places proves~\eqref{eq:charge}. Since
+$S_R+S_B+D_0=2W-\tau L$, equation~\eqref{eq:threshold} gives
+\eqref{eq:tree}. Homogeneity extends the estimate to rational
+masses and continuity to real masses by approximation on the
+same support.
 \end{proof}
 
-Apply Lemma~\ref{lem:tree} to the minimizing masses of
-Lemma~\ref{lem:dual}. Since $L=1$ and every row has a nonempty
-boundary, $M>0$. Hence $4h\ge\tau-1+2M>\tau-1$. A maximizing
-triple gives~\eqref{eq:reserve}.
+For the minimizing masses of Lemma~\ref{lem:dual}, $L=1$ and $M>0$.
+Hence $4h\ge\tau-1+2M>\tau-1$, proving the fractional part of
+Theorem~\ref{thm:B}.
 
-\subsection{The strict margin at multiples of four}\label{sec:strict}
+\subsection{When the extra mark costs a unit}\label{sec:strict}
 
-Call a component counted in $h_t$ \emph{eligible} if it has at least
-two vertices and contains a source strongly connected component
-avoiding $o$ in the direction used for its marks. For blue this
-means a sink strongly connected component of $D$. Let $b_t$ count
-eligible components at level $t$, and let $E_*$ be the total
-length of the marks set aside in Section~\ref{sec:count}. Keeping
-the actual length in that argument gives
+Call a copy of $U$ overcharged if it has more than
+$|C(U)|-\tau$ marks. For such a copy a mark was set aside on a component
+$Q$ containing $U$, and both inequalities in~\eqref{eq:remove}
+must be equalities. In particular $|C(I)|=\tau$. The chosen tail
+of $Q$ lies in $I$, since the other marked components lie strictly
+inside $Q$ and none contains that tail. Also $I\subsetneq Q$,
+as $Q$ has an entrance.
+
+The other exit tail cannot belong to $I$. Otherwise $Q\setminus I$
+has no exit, since no arc enters $I$. Its boundary consists of
+the $\tau-2$ arcs from $I$ into $Q\setminus I$ and the one
+entrance of $Q$, a dicut of size $\tau-1$. This contradiction
+proves the separation of tails in Theorem~\ref{thm:C}.
+
+Call a shore with three boundary edges \emph{eligible} if it
+admits an $I$ as in Theorem~\ref{thm:C}. This depends only on
+the digraph and root. The ideal $I$ need not have positive mass.
+Let $b_t$ count eligible components at level $t$ and put
+$\eta=\min\{w_e:w_e>0\}$.
+For $t\le\eta$ each component is connected by zero-weight edges.
+None crosses a positive row. Thus no such component can contain
+both the marked row $U$ and a vertex outside it, as a set-aside
+component must. Map each overcharged copy to the occurrence $(Q,t)$
+of its set-aside mark. This is an injection since each occurrence
+places just one mark. For integer masses this gives
 \[
-             H\le S_R+S_B+D_0+E_*=2W-\tau L+E_* .
+ H\le 2W-\tau L+\sum_{t>\eta}b_t,\qquad
+ 4B(w)\ge\tau L+\sum_t J_t-\sum_{t>\eta}b_t .
 \]
+In particular, if $b_t\le4$ throughout, then $4B(w)\ge\tau L+2\eta$,
+since $J_t\ge4$ whenever $b_t>0$.
 
-Every mark set aside is on an eligible component $Q$. In the
-direction used for marking, its ideal $U$ is a union of strong
-components closed under predecessors. Following incoming arcs in
-the acyclic condensation therefore finds a source component in
-$U$, which avoids $o$. Also $U\subsetneq Q$ because $Q$ has an
-entrance. In particular $|Q|\ge2$.
+The last implication holds for real masses as well, with levels
+$0<t\le M$. Approximate on the same support while preserving
+all ties and strict comparisons among the loads $r_e,s_e$ and
+zero. This is possible since the ties define a linear subspace
+with a rational basis and the strict comparisons are open in it.
+The ordered sequence of component partitions is unchanged. Scale
+each rational approximation to integers and divide the inequality
+by the scale factor. Passing to the limit preserves the bound
+since the positive weights stay on the same edges.
 
-In fact $l_Q>0$ for every such mark. A component born at zero
-is connected by edges of weight zero, none of which can cross
-a row of positive mass. This is impossible for a component
-containing $U$ and also a vertex outside $U$. With
-$\eta=\min\{w_e:w_e>0\}$ we thus have $l_Q\ge\eta$ and
-\[
-                         E_*\le\int_\eta^M b_t\,dt .
-\]
-Only lengths are compared here. The marks placed by a component
-have total length at most its lifetime, without any identification
-of the mass intervals with the weight levels.
+Thus if no five disjoint shores have the stated property for a
+given root, the minimizing system gives $h>\tau/4$ for that root.
+At $\tau=8$ this raises the strict lower bound from $7/4$ to $2$,
+a difference that survives integral rounding.
 
-Retain the full endpoint count in the identity for $B(w)$. Then
-\[
- \begin{aligned}
- 4B(w)&=2W-H+\int_0^M(2m_t-4n_t+4+h_t)\,dt\\
-      &\ge\tau L-E_*+\int_0^M(2m_t-4n_t+4+h_t)\,dt .
- \end{aligned}
-\]
-The integrand is at least four if $n_t\ge2$ and at least two
-otherwise, in which case $b_t=0$. If $b_t\le4$ at every level,
-the part from $\eta$ to $M$ therefore covers $E_*$ and the
-initial interval contributes at least $2\eta$. Thus
-\[
-                         4B(w)\ge\tau L+2\eta .
-\]
-In particular, if the minimizing system of Lemma~\ref{lem:dual}
-has $b_t\le4$ throughout, then $h>\tau/4$. This holds whenever
-the rooted graph has no five disjoint shores as in Theorem~C.
-At $\tau=8$ the general strict bound is $h>7/4$, whereas this
-refinement gives $h>2$. The distinction survives integral rounding.
-
-\paragraph{Many eligible shores can coexist with a full packing.}
+\paragraph{The condition does not preclude a full packing.}
 For any $g\ge2$ take vertices $q,t$ and $g$ disjoint directed paths
 $a_i b_i c_i d_i$, $1\le i\le g$. Use seven parallel copies of each
 path arc and of $qt$. Add the three single arcs
@@ -557,10 +498,11 @@ path arc and of $qt$. Add the three single arcs
 \]
 A cut of size below three cannot split a path or separate $q,t$.
 A whole path separated from $q,t$ costs three edges, so $G$ is
-$3$-edge-connected. Each path is a shore with two exits and
-contains the source $a_i$. All qualify for root $t$, and at most
-one source $a_i$ can coincide with any given root. For $g\ge6$
-there are five disjoint qualifying shores for every choice of root.
+$3$-edge-connected. Each path has two exits. The ideal
+$\{a_i\}$ has boundary size eight and contains just one exit tail.
+Once the minimum is verified, all paths qualify for root $t$.
+At most one $a_i$ coincides with any other root, so $g\ge6$
+gives five qualifying shores for every root.
 
 Give every bundle of seven one copy of each of seven colors, and
 give all the single arcs an eighth color. An ideal missing any of
@@ -576,6 +518,16 @@ no path vertex can belong since $a_i$ is excluded. Again the ideal
 is trivial. Thus all eight classes are dijoins. The star at $a_i$
 has size eight, proving $\tau=\nu=8$.
 
+\paragraph{Why the two tails matter.} Replace each
+$b_i t$ by a second $a_i t$. The same coloring works, since the
+argument for the eighth color needs only equality at $a_i,t$
+and at $q,d_i$. Now the star at $d_i$ certifies the minimum.
+Every three-edge boundary isolates a whole path from the rest,
+as any split bundle costs seven. On the path side the exits have
+the same tail, and on the other side reversal gives the same
+coincidence. The source-component condition alone still holds
+on all paths avoiding the root.
+
 \section{From tree marginals to a coloring}\label{sec:rounding}
 
 Write $N$ for the vertex-by-edge incidence matrix, positive at the
@@ -583,10 +535,11 @@ tail and negative at the head. The vector $NX$ is the divergence
 of $X$. On a directed boundary its sum over the shore determines
 the unsigned boundary sum up to the sign of the direction. We
 therefore seek integral divergence before rounding the individual
-coordinates. The following proof specializes Jafari's coordinatewise
-approximation method~\cite[Appendix~B, Lemma~26, and Lemma~5]{jafari}.
-We give the argument for arbitrary centers and lengths given by
-tree marginals.
+coordinates. We use Jafari's coordinatewise approximation and
+fixed-boundary rounding~\cite[Appendix~B, Lemma~26, and Lemma~5]{jafari}.
+Here is a direct proof on the closed spanning-tree polytope.
+It uses the same reduced incidence matrix to choose edge weights
+and to make a least-energy correction at one edge.
 
 \begin{lemma}[Cycle-space approximation]\label{lem:approx}
 Let $G$ be connected, with any orientation of its edges, and let
@@ -598,91 +551,52 @@ $p\in\mathcal T(G)$. For each $c\in\RR^E$ there is $X\in\RR^E$ with
 \end{lemma}
 
 \begin{proof}
-Fix a spanning tree. For every nontree edge take the signed vector
-of its fundamental cycle, with entry one on that edge. Here a
-traversal gives sign $+1$ on agreeing edges and $-1$ on opposing
-edges. The resulting columns form an integer matrix $U$ and a
-basis of $\ker N$. They restrict to the identity on the nontree
-edges. Subtracting their multiples to clear those coordinates in
-a circulation leaves a circulation on a tree, which vanishes by
-successively removing leaves. If there are no columns, $p_e=1$
-on every edge and nearest-integer rounding gives the result.
-Otherwise write $d>0$ for the number of columns and $u_e^\top$
-for row $e$ of $U$.
+The one-vertex case is immediate. Delete one row of $N$ to form
+$A$, with columns $u_e$. Integrality of $AX$ is equivalent to that
+of $NX$, since the rows of $N$ sum to zero. For $t\ge0$ put
+\[
+ D_t=\diag(\exp(-t_e)),\qquad L_t=AD_tA^\top .
+\]
+A square submatrix of $A$ on $|V|-1$ edges has determinant $\pm1$
+on a tree, by expansion at leaves other than the deleted vertex.
+Otherwise it contains a cycle and its columns are dependent.
+Thus $L_t$ is positive definite and Cauchy--Binet gives
+\[
+ \det L_t=\sum_{T\text{ spanning tree}}\exp(-t(T))
+             \ge\exp(-p\cdot t),
+\]
+since some tree costs at most the average $p\cdot t$.
 
-Let $q=\one-p$, a convex combination of indicators of tree
-complements. The complement $J$ of \emph{any} spanning tree indexes
-an invertible $d$-row submatrix $U_J$. Indeed a circulation zero
-on $J$ is supported on that tree and hence zero. Given $t\ge0$,
-some such $J$ has $\sum_{e\in J}t_e\ge q\cdot t$ by averaging.
-For the positive definite matrix
+For $\epsilon>0$ minimize
+$\log\det L_t+(p+\epsilon\one)\cdot t$ on the nonnegative orthant.
+The lower bound $\epsilon\sum_e t_e$ ensures attainment.
+At a minimizer write $D=D_t$, $L=L_t$ and $d_i=D_{ii}$.
+The right derivatives are nonnegative. Since
+$\partial L_t/\partial t_i=-d_i u_i u_i^\top$ there,
+the identity $\frac{d}{dh}\log\det(L+hB)|_{h=0}
+=\operatorname{tr}(L^{-1}B)$ gives
 \[
-                   A(t)=\sum_e \exp(t_e)u_eu_e^\top
+                  d_i u_i^\top L^{-1}u_i\le p_i+\epsilon .
 \]
-the Cauchy--Binet expansion gives
-\[
- \det A(t)=\sum_{|I|=d}\det(U_I)^2
-                 \exp\Bigl(\sum_{e\in I}t_e\Bigr)
-           \ge \exp(q\cdot t).
-\]
-Indeed, expanding the determinant of
-$U^\top\diag(\exp(t_e))U$ by multilinearity kills terms with
-repeated row indices, and summing the orders of each remaining
-index set gives the two determinants. The nonzero integer
-$\det(U_J)$ has square at least one.
 
-For $0<\epsilon<1$ minimize the function
-\[
-                   \log\det A(t)-(1-\epsilon)q\cdot t
-\]
-on $t\ge0$, fixing $t_e=0$ when $q_e=0$. It is bounded below by
-$\epsilon q\cdot t$, so its sublevel sets on the free coordinates
-are compact. At a minimum put $\omega_e=\exp(t_e)$,
-$\Omega=\diag(\omega_e)$ and $A_*=U^\top\Omega U$. The
-nonnegative right derivatives give
-\[
-                \ell_e=\omega_e u_e^\top A_*^{-1}u_e
-                           \ge (1-\epsilon)q_e .
-\]
-In fact the derivative of the log determinant in direction $B$
-is $\operatorname{tr}(A_*^{-1}B)$ by expanding
-$\det(I+hA_*^{-1}B)$ to first order. Here
-$B=\omega_e u_eu_e^\top$. The bound is automatic on fixed
-coordinates.
+Choose $X$ with $AX$ integral minimizing
+$\|X-c\|^2_{D^{-1}}=(X-c)^\top D^{-1}(X-c)$.
+The feasible set is closed and contains zero, and the objective
+is coercive. The residual $X-c$ is orthogonal to $\ker A$ in this
+inner product, by varying $X$ along any line in a kernel direction.
 
-We next use these diagonal quantities to control every coordinate
-of a single closest point. Choose $x\in\RR^d$, $z\in\ZZ^E$
-minimizing
+To test coordinate $i$, let $v=DA^\top L^{-1}u_i$. Then
+$Av=u_i=A\mathbf e_i$, where $\mathbf e_i$ is a unit vector.
+Thus $v-\mathbf e_i\in\ker A$ and both $X+v$ and $X-v$ have
+integral divergence. Comparing their energies with the minimum,
 \[
-        \|R\|_\Omega^2=R^\top\Omega R,\qquad R=Ux-c-z .
+ 2\,\frac{|X_i-c_i|}{d_i}
+ =2|\langle X-c,v\rangle_{D^{-1}}|
+ \le\|v\|_{D^{-1}}^2=u_i^\top L^{-1}u_i .
 \]
-For fixed $x$, nearest integers minimize over $z$. The resulting
-squared distance is continuous and periodic modulo $\ZZ^d$ since
-$U$ is integral. It has a minimum with $x\in[0,1]^d$, which is
-also a global minimum without the box. Varying $x$ with this
-$z$ fixed gives $U^\top\Omega R=0$.
-
-For an edge $i$ set $h_i=\omega_i A_*^{-1}u_i$ and let
-$\mathbf e_i$ be the $i$th unit vector. For either sign
-$\sigma\in\{-1,1\}$ replace $(x,z)$ by
-$(x+\sigma h_i,z+\sigma\mathbf e_i)$. Since
-$(Uh_i)_i=\ell_i$ and
-$\|Uh_i\|_\Omega^2=h_i^\top A_* h_i=\omega_i\ell_i$, the change is
-\[
- \begin{aligned}
- \|R+\sigma(Uh_i-\mathbf e_i)\|_\Omega^2-\|R\|_\Omega^2
- &=\omega_i\ell_i+\omega_i-2\omega_i\ell_i-2\sigma\omega_iR_i\\
- &=\omega_i(1-\ell_i-2\sigma R_i).
- \end{aligned}
-\]
-Both changes are nonnegative. Hence
-$2|R_i|\le1-\ell_i\le1-(1-\epsilon)q_i$ simultaneously for all $i$.
-
-Let $\epsilon$ decrease to zero along a sequence. Our representatives
-$x$ are bounded, and the nearest integers to $Ux-c$ range over a
-finite set. Pass to a convergent subsequence with $z$ constant and
-denote the limit of the representatives by $x_0$. Then $X=Ux_0-z$
-satisfies $NX=-Nz$ and $2|X_i-c_i|\le1-q_i=p_i$ for every $i$.
+It follows that $2|X_i-c_i|\le p_i+\epsilon$ for every $i$
+simultaneously. For $\epsilon\downarrow0$ these points are bounded,
+and any subsequential limit has the required properties.
 \end{proof}
 
 \begin{lemma}[Boundary rounding]\label{lem:round}
@@ -696,14 +610,16 @@ since its divergence would then be nonintegral. If there are
 fractional edges, the subgraph they form has an undirected cycle,
 possibly a pair of parallel edges. Indeed one can keep walking
 without immediately retracing an edge until a vertex repeats.
-Add a positive multiple of the signed cycle vector up to the
+Give the cycle signs $+1$ along the traversal and $-1$
+against it. Add a positive multiple of this signed vector up
+to the
 first time some coordinate hits zero or one. This preserves
 divergence and all previously integral coordinates. Each step
 decreases the number of fractional coordinates, so the process
 terminates.
 \end{proof}
 
-\begin{proof}[Proof of Theorem B]
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
 Take a triple satisfying~\eqref{eq:reserve} and apply
 Lemma~\ref{lem:approx} with $c_e=(a_e+1-b_e)/2$. Since
 $1-b_e-a_e=p_e$, we obtain
@@ -867,7 +783,7 @@ differences on \emph{two} other arcs. If their colors differ,
 copying one color cannot reproduce both changes. This is why the
 three-edge cuts remain in Section~\ref{sec:charging}.
 
-\begin{proof}[Proof of Theorem A]
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
 A dicut in a weak component is a dicut of $D$, and every nonempty
 dicut of $D$ contains a component dicut. Thus $\tau$ is the
 minimum of the component minima among components with a dicut.
@@ -881,17 +797,17 @@ mixed. Apply Lemma~\ref{lem:mixed} until there are no two-edge
 cuts. Each contraction reduces the number of vertices, preserves
 the minimum and keeps the graph weakly connected. The resulting
 underlying graph is $3$-edge-connected. Choose any root there,
-apply Theorem~B and Lemma~\ref{lem:pair}, and lift the packing
+apply Theorem~\ref{thm:B} and Lemma~\ref{lem:pair}, and lift the packing
 through the contractions in reverse order.
 \end{proof}
 
-\begin{proof}[Proof of Theorem C]
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
 Some component with a dicut fails to pack $\tau/4+1$ dijoins,
 by the component argument above. Its minimum is $\tau$, since
-any larger minimum would give at least $\tau/4+1$ by Theorem~A
+any larger minimum would give at least $\tau/4+1$ by Theorem~\ref{thm:A}
 and divisibility. Eliminate mixed two-edge cuts as before, now
 allowing $\tau=4$. If some root of the reduced graph lacked the
-five shores, Section~\ref{sec:strict} would give $h>\tau/4$ for
+five shores of the stated kind, Section~\ref{sec:strict} would give $h>\tau/4$ for
 that root. Lemmas~\ref{lem:approx} and~\ref{lem:round} would
 give integral requested counts strictly greater than $\tau/4$,
 hence at least $\tau/4+1$. Lemmas~\ref{lem:pair} and~\ref{lem:mixed}
@@ -911,68 +827,140 @@ orientation has edges in each direction. Agreement and disagreement
 with the original directions therefore give two disjoint dijoins.
 Combining the component colorings proves $\nu\ge2$.
 
-\section{The asymptotic limit of the fractional bound}\label{sec:limit}
+\section{The limit of the fractional bound over all roots}\label{sec:limit}
 
-The tree distribution is an additional constraint on a rooted
-split. To measure its cost, we use successive layers in which
-every intermediate vertex is balanced. Each prefix then gives
-a cut of the same size, while a spanning tree has to use many
-edges within the layered graph.
+Write $h_o$ for the optimum in Section~\ref{sec:dual} with root
+$o$. Large dicuts can coexist with many vertices of indegree and
+outdegree two. Across a long sequence of layers these vertices
+force a tree to spend about half the available edges. A cyclic
+arrangement makes the loss persist wherever the root is placed.
 
 \begin{proposition}\label{prop:limit}
-For a prescribed root the best universal asymptotic coefficient
-in a lower bound on $h$ is $1/4$. More precisely, for every
-$\alpha>1/4$ and every fixed $K$ there are instances of Theorem~B
-with $h<\alpha\tau-K$ and $\nu=\tau$.
+For every $\alpha>1/4$ and fixed $K$ there are instances of
+Theorem~\ref{thm:B} with $\nu=\tau$ and $h_o<\alpha\tau-K$ for
+a prescribed root $o$.
 \end{proposition}
 
 \begin{proof}
-The lower bound $h>(\tau-1)/4$ has already been proved.
-In this construction $p\ge2$ denotes an integer layer size.
-Put $d=2p$ and take $\ell\ge2$ stages, with a source $s$, a sink
-$t$ and $\ell-1$ intermediate layers of $p$ vertices each.
-Put two arcs from $s$ to each first-layer vertex and two from
-each last-layer vertex to $t$. Between successive intermediate
-layers join position $i$ to positions $i$ and $i+1$ modulo $p$,
-always forward. There are $d$ arcs per stage. Add the root $o$
-with one arc $so$ and two arcs $ot$.
+Take $p\ge2$, $d=2p$ and $\ell\ge2$. Between a source $s$ and
+a sink $t$ put $\ell-1$ layers of $p$ vertices. Use two arcs
+from $s$ to each first-layer vertex and two from each last-layer
+vertex to $t$. From position $i$ in one intermediate layer
+send one arc to each of positions $i$ and $i+1$ modulo $p$ in the next.
+Add a root $o$ with one arc $so$ and two arcs $ot$.
 
-Every vertex is reachable from $s$ and can reach $t$, so every
-ideal shore contains $s$ and excludes $t$. In the layered part
-each intermediate vertex is balanced. Summing divergences over
-the ideal therefore gives exactly $d$ layered boundary arcs.
-The root contributes one if excluded and two if included. The
-ideal $\{s\}$ attains the smaller value, so $\tau=d+1$. Pairing
-entering and leaving arcs at each intermediate vertex partitions
-the layered arcs into $d$ directed $s$--$t$ paths. Together with
-a path via $o$ these are $d+1$ disjoint dijoins, since each path
-crosses every ideal shore.
+Pair incoming and outgoing arcs at each intermediate vertex.
+The resulting $d$ disjoint $s$--$t$ paths and one more via $o$
+are dijoins, since every ideal shore contains $s$ and excludes
+$t$. The star at $s$ gives $\nu=\tau=d+1$. A cut separating
+$s,t$ costs at least $d+1$ edges. On a side avoiding both, the
+earliest and latest occupied layers contribute at least two
+edges each. The singleton root costs three. Thus $G$ is
+$3$-edge-connected.
 
-The underlying graph is $3$-edge-connected. Separating $s,t$ costs
-at least $d+1$ edges by these paths. Otherwise consider the side
-excluding both ends. If it contains intermediate vertices, its
-earliest occupied layer receives at least two layered arcs from
-outside, and its latest sends at least two out. The only remaining
-possibility is the singleton root, of degree three.
-
-For each stage take as a red ideal the layered prefix ending just
-before that stage, and as a blue filter the complementary suffix
-within the layered vertices. Both exclude $o$. Give these $2\ell$
-rows unit mass. Each layered edge belongs to its stage's two
-boundaries and has weight one. The arc $so$ occurs in every red
-row, and the two arcs $ot$ occur in every blue row. All three
-root edges thus have weight $\ell$. The layered graph is connected,
-so a minimum tree uses one root edge and $(\ell-1)p+1$ layered
-edges. Dividing the weight of its complement by the total mass
-gives
+For each of the $\ell$ stages give unit mass to the red prefix
+before the stage and the blue suffix after it, both within the
+layered part and excluding $o$. Each layered edge has weight
+one, each root edge weight $\ell$. A minimum tree takes one
+root edge and $(\ell-1)p+1$ layered edges. Hence
 \[
- h\le\frac{d\ell+3\ell-\ell-(\ell-1)p-1}{2\ell}
+ h_o\le\frac{d\ell+3\ell-\ell-(\ell-1)p-1}{2\ell}
      =\frac p2+1+\frac{p-1}{2\ell}.
 \]
-With $\ell=p^2$ and $p\to\infty$, division by $\tau=2p+1$ makes
-the upper bound tend to $1/4$. Since $\tau$ tends to infinity,
-no fixed additive loss permits a larger coefficient.
+Take $\ell=p^2$ and let $p$ tend to infinity. The ratio of this
+bound to $\tau$ tends to $1/4$.
 \end{proof}
+
+\begin{proposition}\label{prop:roots}
+For each integer $\tau\ge4$ and each $\epsilon>0$ there is a
+finite acyclic digraph of minimum dicut size $\tau$ with
+$\nu=\tau$ and $3$-edge-connected underlying multigraph such that
+\[
+                  \tau/4<h_o<\tau/4+\epsilon
+                  \qquad\text{for every root }o.
+\]
+For even $\tau$ the underlying multigraph is $4$-edge-connected.
+\end{proposition}
+
+\begin{proof}
+Put $d=\tau-2$, $b=d\bmod 2$ and $q=(d+b)/2$.
+Take $n\ge2$ disjoint blocks indexed cyclically. Block $i$ has
+a source $s_i$, a sink $t_i$ and $\ell-1$ intermediate layers of
+$q$ positions, with $\ell\ge3$ odd. Add two links from $s_i$
+to $t_{i+1}$ for each $i$. All arcs inside a block run forward
+one stage. In describing them, all positions of layer zero
+represent $s_i$ and all positions of layer $\ell$ represent $t_i$.
+
+For even $d$, put two arcs straight ahead at each position in
+each stage. For odd $d$, the missing copy at one position would
+create a two-edge cut if carried unchanged through the block.
+Number positions from zero and alternate two patterns.
+At odd stages put two arcs straight ahead at each position
+except position zero, where there is just one. At even stages
+send an arc from each position $j$ to each of $j,j+1$ modulo $q$.
+Here $q\ge2$ and both layers of every even stage are internal.
+
+In the odd case disregard the straight arc at zero at each even
+stage for a moment. In either case we now have $d$ arcs per
+stage and equal in- and outdegrees at each intermediate vertex. Pairing there gives $d$ disjoint paths from $s_i$ to $t_i$.
+
+Use $d$ colors on these paths, one path of each color in every
+block. Give the two links at each source the two remaining colors.
+Every ideal shore separates some $s_i$ from $t_i$. Otherwise
+membership would be constant in each block by reachability, and
+constant around the ring by the links. Thus it sees all path
+colors. If no link crossed, membership at $s_i$ and $t_{i+1}$
+would agree for every $i$. Since membership at $t_i$ implies
+membership at $s_i$, this too would force a trivial ideal.
+Both link colors therefore occur. The star at any $s_i$ proves
+$\nu=\tau$, and the unused arcs may be colored arbitrarily.
+
+Any cut separating two terminals (sources or sinks) costs at
+least four edges. The terminal pairs $(s_i,t_i)$ and
+$(s_i,t_{i+1})$ form an undirected cycle, each adjacency supported
+by at least two paths, all these paths edge-disjoint.
+On a side containing no terminal, consider an occupied block.
+The first and last occupied layers contribute at least two
+edges each for even $d$. For odd $d$ each contributes at least
+one. If both counts are one, these layers are
+distinct, since a single vertex cannot have both indegree and
+outdegree one. Only position zero of the first lies on the side,
+reached by an odd stage. In the next stage its two successors are distinct and each has another
+predecessor. Either an arc to a successor leaves the side or
+that other predecessor supplies a further entering arc. This
+is an additional boundary edge beyond the first and last counts.
+Thus the connectivity is at least three. Moreover, of disjoint
+three-edge shores at most one can contain a terminal. Every
+ideal or filter shore contains a terminal, so
+Section~\ref{sec:strict} gives $h_o>\tau/4$ for every root.
+
+Fix any root and omit its block. On each other block give mass
+one to each prefix and suffix as above. These are rows because
+links leave only sources and enter only sinks. Internal weights
+are zero on the omitted block and one elsewhere. Every link has
+weight $\ell$, since at least one of its two blocks was used.
+Since every internal weight is smaller than $\ell$, a minimum tree
+spans each block internally and uses $n-1$ links.
+Each used block contributes to its complement
+\[
+ d\ell+b(\ell-1)/2-\bigl(q(\ell-1)+1\bigr)
+                =d(\ell+1)/2-1
+\]
+in internal weight. The complement also contains $n+1$ links.
+Dividing by the total mass gives
+\[
+ h_o\le
+ \frac{(n-1)(d(\ell+1)/2-1)+(n+1)\ell}{2(n-1)\ell}
+ =\frac{\tau}{4}+\frac{\tau-4}{4\ell}+\frac1{n-1}.
+\]
+Choosing $n$ and then $\ell$ sufficiently large proves the claim.
+\end{proof}
+
+For even $\tau$ the infimum of $\max_o h_o$ on
+$4$-edge-connected instances of minimum $\tau$ is therefore
+exactly $\tau/4$, by Section~\ref{sec:strict}. This concerns the
+reserve before rounding. In particular a strict inequality
+$h_o>\tau/4$ can still yield an extra dijoin when $4\mid\tau$.
 
 \paragraph{A separate limitation of the rooted split.}
 Orient $K_{d,d}$ from sources to sinks. Every perfect matching
@@ -988,20 +976,64 @@ exchange of colors. Thus
 \[
                             (2d-1)k\le d^2 .
 \]
-For $d=3,4,5$ this precludes $k=3$ even though three dijoins
+For $d\ge2$ we have $(2d-1)(\floor{d/2}+1)>d^2$, so
+$k\le\floor{d/2}$. Equality is attained by coloring
+$\floor{d/2}$ perfect matchings red and the rest blue.
+For $d=3,4,5$ it precludes $k=3$ even though three dijoins
 exist. This limitation already concerns the integral split.
-Proposition~\ref{prop:limit} concerns the additional fractional
-tree condition. Neither gives an upper bound below $\tau$ on
-the packing number of its examples.
+Propositions~\ref{prop:limit} and~\ref{prop:roots} concern the
+additional fractional tree condition. All these examples have
+full packings.
 
+\section{Verification and scope}\label{sec:checks}
+
+All theorems, lemmas, propositions, and examples in Sections~1--\ref{sec:limit}
+and Appendix~\ref{sec:three} are formally verified end-to-end in the
+accompanying Lean~4 package \nolinkurl{WoodallQuarter}
+(Lean~4.35.0 with Mathlib, $53$ source files, $11{,}245$ lines,
+$27$ definitional \nolinkurl{rfl} specification gates, and $166$ audited
+targets bundled in \nolinkurl{WoodallQuarter.Audit.verified_bundle}).
+The formalization proves Theorems~\ref{thm:A}--\ref{thm:C} (including the
+two- and three-dijoin corollaries, the minimum-cut and exit-tail separation
+clauses of Theorem~\ref{thm:C}, and both eight-packing families of
+Section~\ref{sec:strict}), Lemmas~\ref{lem:dual}--\ref{lem:mixed},
+Propositions~\ref{prop:limit} and~\ref{prop:roots}, the rooted-split bound
+and sharpness on $K_{d,d}$, and all results of Appendix~\ref{sec:three}:
+plane duality and three linear orders, height-two and source-regularization
+reductions, tight-dicut gluing and minimality, repeat-partition existence
+and realization criteria, path exchanges, and Eriksson's $42$-vertex example
+(exhausting all $2^{18}-2=262{,}142$ nonempty proper source sets, the
+fractional separating inequality, and the alternative three-packing).
+For Proposition~\ref{prop:limit}, the formal proof uses $p$ parallel lanes
+of length $p+1$ with doubled steps to establish the same asymptotic statement
+for a prescribed root; all remaining results match the constructions in the
+text. The build passes with zero warnings, zero \nolinkurl{sorry}, zero
+custom axioms, zero \nolinkurl{native_decide}, and no external mathematical
+hypotheses, depending only on the standard Lean axioms
+\nolinkurl{propext}, \nolinkurl{Classical.choice}, and
+\nolinkurl{Quot.sound}. Its proof export ($26{,}212$ declarations) is
+independently replayed with zero errors by \nolinkurl{leanchecker},
+\nolinkurl{leanchecker-paranoid}, and the Rust checker
+\nolinkurl{nanoda_bin}.
+
+As an independent finite cross-check, two companion Python programs use only
+the standard library and exact arithmetic. The program
+\nolinkurl{verify_woodall_quarter_bound.py} independently verifies all
+$262{,}142$ nonempty proper source sets, the fractional separator, and the
+displayed coloring of Appendix~\ref{sec:eriksson}, alongside finite tests of
+the tree estimate, rounding, and mixed two-edge contractions. The program
+\nolinkurl{verify_refinements.py} tests the minimum-cut and separated-tail
+conditions on overcharged copies and exercises the cyclic construction in
+Proposition~\ref{prop:roots} on finite inputs.
+
+\appendix
 \section{The three-color problem}\label{sec:three}
 
-We record two formulations of the remaining question at minimum
-three. In the plane it asks for simultaneous coverage of directed
-circuits. In a bipartite digraph directed from sources to sinks it
-asks which patterns of repeated colors can be realized on the
-arcs. The distinction between choosing a pattern and realizing it
-is essential.
+The obstruction on $K_{3,3}$ in Section~\ref{sec:limit} concerns
+a rooted split. Here we describe the three-color question directly,
+first in the plane and then on a class of bipartite digraphs to
+which the general question reduces. The last example distinguishes
+partitioning the sources from realizing the partition on the arcs.
 
 \subsection{Plane duality and three orders}\label{sec:plane}
 
@@ -1014,8 +1046,9 @@ The primal tension space has dimension $|V|-1$ because a potential
 with zero differences is constant. The dual is connected, as seen
 by joining face interiors by curves crossing edges away from
 vertices. With $F$ the set of faces, the dual circulation space
-has dimension $|E|-|F|+1$ by the cycle basis in
-Lemma~\ref{lem:approx}, with a loop contributing its own column.
+has dimension $|E|-|F|+1$, since the incidence matrix has rank
+$|F|-1$ by the tree minor argument in Lemma~\ref{lem:approx}.
+A loop contributes a zero column.
 These dimensions agree by Euler's formula. Indeed, deleting
 nonbridge edges one by one merges two faces at each step until
 a tree with one face remains.
@@ -1059,6 +1092,96 @@ and the planar minor restriction of Lee and Williams~\cite{leewill}
 on dicycle covers are special cases of the packing questions.
 The duality alone gives no unrestricted planar three-packing
 at directed girth three.
+
+\subsection{Normalization and minimal counterexamples}\label{sec:normal}
+
+For the universal three-packing question we may restrict attention
+to bipartite digraphs directed from sources of degree three or
+four to sinks of degree three
+(compare~\cite[Theorem~2.8]{acz} for a sink-regular reduction tracking
+the residue parameter). Both constructions below preserve planarity. The
+reduction here can enlarge the graph and change its residue parameter.
+Minimality will be used only after normalization.
+
+\paragraph{Height two.}
+Start with a weakly connected loopless digraph with a dicut and
+minimum at least three. Such a component suffices by the proof
+of Theorem~\ref{thm:A}. Make every original vertex a source. For each arc
+$uv$ introduce a sink with one incidence from $u$ and two from
+$v$. For any nonempty proper subset $X$ of the old vertices,
+include all sinks whose suppliers lie in $X$. The boundary then
+has size
+\[
+                           d^+(X)+2d^-(X)
+\]
+in terms of the original digraph. If either count vanishes,
+the other is at least three by connectivity and the dicut bound
+on $X$ or its complement. If both are positive the displayed
+sum is at least three. Each omitted permissible sink adds three.
+With all sources selected a proper ideal must omit at least one
+sink, and no nonempty ideal has zero sources.
+
+A three-packing projects by giving each original arc the color
+of its single tail incidence. Indeed, for an original ideal $X$
+the new smallest boundary with that source set consists exactly
+of the tail incidences of the original dicut. Thus all three
+colors project to every original dicut.
+
+\paragraph{Regularizing the sources.}
+For each source of degree $d$ in the height-two graph, use $d$
+source copies and $d$ private sinks in cyclic order. Feed private
+sink $i$ twice from copy $i$ and once from copy $i+1$ modulo $d$.
+Assign the old incidences one per copy. Every source now has
+degree four and every sink degree three. Within each block the
+private graph is connected and $3$-regular bipartite. An ideal
+splitting the block has internal boundary size three times the
+number of included source copies minus three times the number of
+included private sinks, by summing internal divergences. This is
+positive by connectivity and the ideal condition, hence at least
+three. Ideals taking whole blocks reproduce the preceding cuts.
+Every preceding ideal lifts in this way, so a packing projects by
+keeping the old incidences. Both replacements preserve weak
+connectivity. In a plane embedding the first fits along each old
+edge and the cyclic blocks fit in disjoint vertex disks, with
+external incidences in their original cyclic order.
+
+\paragraph{Gluing along a tight dicut.}
+If a failure exists, choose one of minimum order within the
+normalized class with source degrees three or four and sink
+degrees three, allowing parallel arcs. If planarity is required,
+minimize within the planar class. Suppose an ideal $X$ has
+$|C(X)|=3$ and both $X$ and $Y=V\setminus X$ have at least two
+vertices. Both sides induce connected subgraphs. Otherwise the
+components of the disconnected side are all ideals or all
+filters, and their nonempty boundaries partition three edges
+into at least two parts of size at least three.
+
+Contract $X$ to a vertex in one graph and $Y$ to a vertex in
+another, deleting loops. The former contraction gives a source
+of degree three and the latter a sink of degree three. All other
+degrees are unchanged. Each dicut lifts unchanged and the common
+three-edge dicut remains, so both smaller graphs are in the
+normalized class. Connectedness of the sides permits planar
+contraction whenever needed. By minimality both graphs pack
+three. Complete their packings to colorings and permute colors
+to agree on the three common boundary arcs, which are rainbow
+in each graph.
+
+Use the agreed colors and the internal colors from the two
+contractions. An ideal shore $U$ leaving either side unsplit is
+covered in the corresponding contraction. Suppose $U$ splits
+both sides and misses color $i$. There is no crossing of this
+color internal to either side. In the graph contracting $Y$,
+test the ideal $U\cap X$ with the contracted vertex excluded.
+In the graph contracting $X$, test $X\cup(U\cap Y)$ with the
+contracted vertex included. They are proper nonempty ideals
+because $U$ is an ideal and no arc goes from $Y$ to $X$.
+Each must see color $i$ on the common boundary. There is just
+one such arc. The first test forces its tail into $U$ and the
+second forces its head outside $U$. This contradicts the missed
+color. Hence a smallest normalized failure has no nontrivial
+three-edge dicut. The uniqueness of the common arc of each color
+is essential to this argument on the interface.
 
 \subsection{Repeat positions and their realization}\label{sec:repeat}
 
@@ -1177,7 +1300,7 @@ supports give the required partition.
 
 \paragraph{One color at a time.}
 For a prescribed partition $L_4=P_0\cup P_1\cup P_2$ into $r$-sets
-($|P_0|=|P_1|=|P_2|=r$) satisfying~\eqref{eq:repeat}, put
+satisfying~\eqref{eq:repeat}, put
 $d_i(s)=1+\one_{P_i}(s)$ and write $d_i(X)=\sum_{s\in X}d_i(s)$.
 As noted in~\cite[Remark~5.10]{acz} for unit capacities, each supply
 vector can be realized separately. Give source $s$
@@ -1211,8 +1334,8 @@ source still see every color, as does every sink. This construction
 controls neither the repeated colors nor~\eqref{eq:repeat}.
 
 \paragraph{Exact simultaneous test.}
-For a specified partition $L_4=P_0\cup P_1\cup P_2$ into $r$-sets
-($|P_0|=|P_1|=|P_2|=r$), enumerate choices $F$ of one incidence
+For a specified partition $L_4=P_0\cup P_1\cup P_2$ into $r$-sets,
+enumerate choices $F$ of one incidence
 per sink with supplies $d_0$. For each sink join its two remaining
 suppliers by an undirected edge, giving a multigraph $H_F$ on
 $S$, with a loop for two coincident suppliers. A simultaneous
@@ -1262,9 +1385,10 @@ by itself, and the calculation gives no descent theorem
 
 \subsection{A prescribed partition that fails}\label{sec:eriksson}
 
-We give the data for Eriksson's $(\tau,\rho)=(3,6)$
-example~\cite{eriksson}. The graph and the fractional obstruction
-are due to Eriksson. It has 18 sources numbered $0,\ldots,17$
+Eriksson~\cite[Theorem~4.1 and Appendix~A]{eriksson}
+gave a $(\tau,\rho)=(3,6)$ graph and a prescribed partition
+with a fractional obstruction. We give the graph, a separating
+inequality and an alternative packing here. There are 18 sources numbered $0,\ldots,17$
 and 24 sinks numbered $0,\ldots,23$ independently. In the table
 each entry gives a source $s$, its four sinks in order, and the
 colors of these four incidences in an alternative packing.
@@ -1351,217 +1475,15 @@ gives a packing and $\nu=\tau=3$. One can also check a color class
 by adding reverse copies of its arcs and testing strong connectivity.
 A missed ideal would remain unentered. Conversely, a source
 component of a nontrivial condensation after the addition would
-give an original ideal missed by the color. The graph thus
-separates abstract feasibility from simultaneous realization
-even in the absence of a nontrivial tight dicut. It leaves open
-how to choose a compatible partition in general.
-
-\subsection{Normalization and minimal counterexamples}\label{sec:normal}
-
-We give a direct reduction to the sink-regular setting of
-Section~\ref{sec:repeat} for the universal three-packing question
-(compare~\cite[Theorem~2.8]{acz} for a sink-regular reduction tracking
-the residue parameter). It also applies with planarity imposed. The
-reduction here can enlarge the graph and change its residue parameter.
-Minimality will be used only after normalization.
-
-\paragraph{Height two.}
-Start with a weakly connected loopless digraph with a dicut and
-minimum at least three. Such a component suffices by the proof
-of Theorem~A. Make every original vertex a source. For each arc
-$uv$ introduce a sink with one incidence from $u$ and two from
-$v$. For any nonempty proper subset $X$ of the old vertices,
-include all sinks whose suppliers lie in $X$. The boundary then
-has size
-\[
-                           d^+(X)+2d^-(X)
-\]
-in terms of the original digraph. If either count vanishes,
-the other is at least three by connectivity and the dicut bound
-on $X$ or its complement. If both are positive the displayed
-sum is at least three. Each omitted permissible sink adds three.
-With all sources selected a proper ideal must omit at least one
-sink, and no nonempty ideal has zero sources.
-
-A three-packing projects by giving each original arc the color
-of its single tail incidence. Indeed, for an original ideal $X$
-the new smallest boundary with that source set consists exactly
-of the tail incidences of the original dicut. Thus all three
-colors project to every original dicut.
-
-\paragraph{Regularizing the sources.}
-For each source of degree $d$ in the height-two graph, use $d$
-source copies and $d$ private sinks in cyclic order. Feed private
-sink $i$ twice from copy $i$ and once from copy $i+1$ modulo $d$.
-Assign the old incidences one per copy. Every source now has
-degree four and every sink degree three. Within each block the
-private graph is connected and $3$-regular bipartite. An ideal
-splitting the block has internal boundary size three times the
-number of included source copies minus three times the number of
-included private sinks, by summing internal divergences. This is
-positive by connectivity and the ideal condition, hence at least
-three. Ideals taking whole blocks reproduce the preceding cuts.
-Every preceding ideal lifts in this way, so a packing projects by
-keeping the old incidences. Both replacements preserve weak
-connectivity. In a plane embedding the first fits along each old
-edge and the cyclic blocks fit in disjoint vertex disks, with
-external incidences in their original cyclic order.
-
-\paragraph{Gluing along a tight dicut.}
-If a failure exists, choose one of minimum order within the
-normalized class with source degrees three or four and sink
-degrees three, allowing parallel arcs. If planarity is required,
-minimize within the planar class. Suppose an ideal $X$ has
-$|C(X)|=3$ and both $X$ and $Y=V\setminus X$ have at least two
-vertices. Both sides induce connected subgraphs. Otherwise the
-components of the disconnected side are all ideals or all
-filters, and their nonempty boundaries partition three edges
-into at least two parts of size at least three.
-
-Contract $X$ to a vertex in one graph and $Y$ to a vertex in
-another, deleting loops. The former contraction gives a source
-of degree three and the latter a sink of degree three. All other
-degrees are unchanged. Each dicut lifts unchanged and the common
-three-edge dicut remains, so both smaller graphs are in the
-normalized class. Connectedness of the sides permits planar
-contraction whenever needed. By minimality both graphs pack
-three. Complete their packings to colorings and permute colors
-to agree on the three common boundary arcs, which are rainbow
-in each graph.
-
-Use the agreed colors and the internal colors from the two
-contractions. An ideal shore $U$ leaving either side unsplit is
-covered in the corresponding contraction. Suppose $U$ splits
-both sides and misses color $i$. There is no crossing of this
-color internal to either side. In the graph contracting $Y$,
-test the ideal $U\cap X$ with the contracted vertex excluded.
-In the graph contracting $X$, test $X\cup(U\cap Y)$ with the
-contracted vertex included. They are proper nonempty ideals
-because $U$ is an ideal and no arc goes from $Y$ to $X$.
-Each must see color $i$ on the common boundary. There is just
-one such arc. The first test forces its tail into $U$ and the
-second forces its head outside $U$. This contradicts the missed
-color. Hence a smallest normalized failure has no nontrivial
-three-edge dicut. The uniqueness of the common arc of each color
-is essential to this argument on the interface.
-
-\section{Computational corroboration and its scope}\label{sec:checks}
-
-Theorems~A--C, Proposition~\ref{prop:limit} and the general
-equivalences and reductions are analytic. Section~\ref{sec:eriksson}
-uses finite enumeration for the cut and coloring certificates
-of one graph. Its separating inequality is analytic. The
-standalone program \nolinkurl{verify_woodall_quarter_bound.py}
-constructs all inputs internally and uses integer arithmetic.
-Its finite tests have the following scope.
-
-\paragraph{Tree estimates.}
-On ordered vertices $0,\ldots,n-1$, enumerate multiplicities
-from zero to $c$ on each forward pair. Retain graphs with edge
-connectivity at least three and dicut minimum at least four.
-For each root use connected rows, in increasing order of the
-original ideal masks. Test single rows of mass one and pairs
-of masses one and three in that order, excluding nonlaminar
-pairs of the same color. These are labeled graphs and selected
-mass systems. The totals include isomorphic repetitions.
-\begin{center}
-\small
-\begin{tabular}{@{}rr r r r r r@{}}
-\toprule
-$n$ & $c$ & Inputs & Retained & Systems & Marked length & Unpaid length\\
-\midrule
-3 & 4 &    125 &  46 &    426 &     4 &     8\\
-4 & 2 &    729 &  85 &  2,298 &   112 &   184\\
-5 & 1 &  1,024 &   4 &    244 &    38 &    40\\
-6 & 1 & 32,768 & 394 & 52,082 & 7,372 & 7,524\\
-\midrule
-\multicolumn{3}{@{}l}{Total retained} & 529 & 55,050 & 7,526 & 7,756\\
-\bottomrule
-\end{tabular}
-\end{center}
-The program compares Kruskal's tree with independently merged
-threshold components and checks lifetimes, the forbidden points,
-removal of marked components (including the ideal property, both cut
-bounds in~\eqref{eq:remove}, and the lower bound on unused boundary
-edges), \eqref{eq:tree}--\eqref{eq:charge} and the refined estimate.
-An additional $4{,}238$ stress trials (covering $2{,}210$ distinct
-ordered inputs, or $1{,}352$ ignoring row order) record, counted by
-trial occurrence, 60 marks containing whole shores, 44 nested marks
-after those are set aside, 282 forbidden points and $5{,}262$ changes
-of exit. Three tests of the path construction in
-Section~\ref{sec:strict}, with $g=4,5,8$ and root $t$, check
-the eight-packings and attain $g$ simultaneous eligible components
-above the first interval.
-
-\paragraph{Rounding and packing.}
-For the forward orientation of $K_4$ and the three-vertex arc
-list $(01,10,21,20,02)$, the program uses unordered mixtures of
-two or three trees with repetition and three reserve trials per
-mixture (among the $952$ mixtures on $K_4$, six complementary-tree
-mixtures repeat one reserve vector across two of the three trials).
-It searches for integral divergence in the boxes
-by enumerating chord shifts and solving tree coordinates from
-the leaves. Of $3{,}324$ trials, $2{,}791$ start the rounding
-step at nonintegral points and use $3{,}987$ cycle moves in
-total. All signed shore sums are checked. This tests the
-conclusion of Lemma~\ref{lem:approx} without numerical
-log-determinant minimization.
-
-There are 20 layered tree comparisons, for $p=2,3,4,6,8$ and
-$\ell=2,3,7,p^2$. On the two-stage graphs with $p=4,6$, the
-program checks explicit even-marginal tree mixtures and reserves
-satisfying the reserve identity by construction, rounds supplied
-points, builds both lists of branchings and pairs them. The dijoin
-sizes are $(6,3,3)$ at minimum nine and $(7,4,3,3)$ at minimum
-thirteen. The tests use both dicut enumeration and reachability with
-reverse copies.
-
-\paragraph{Contractions and prescribed repeats.}
-Among all $2^{12}$ loopless simple digraphs on four labeled
-vertices, allowing opposite arcs, $1{,}206$ weakly connected
-graphs have a dicut and a mixed two-edge boundary. The program
-checks $3{,}432$ contractions indexed by the choice of shore,
-including the potential differences, their decomposition into
-level dicuts and preservation of the minimum.
-
-For Eriksson's graph all $262{,}142$ nonempty proper source
-masks are tested for both partitions. The three prescribed
-factors are checked separately. A residual matching test fails
-for one prescribed first factor, and the separating values
-$6,5$ exclude all choices. The alternative coloring passes
-the residual test and the reachability tests. Finally, 78
-distinct semantic negative controls require the specified
-rejection of invalid inputs or witnesses. These finite checks
-do not optimize over arbitrary real masses or constitute a
-formal verification of the universal results.
-
-\paragraph{Lean~4 formalization.}
-The universal analytic results of Sections~1--\ref{sec:limit}---namely
-Theorem~A (including the $\tau\ge9$ three-dijoin corollary and the
-$\tau\ge2$ two-dijoin bound), Theorem~B, Edmonds' branching theorem
-(Lemma~\ref{lem:edmonds}), Theorem~C (together with the full
-eight-packing coexistence family of Section~\ref{sec:strict}), and
-Proposition~\ref{prop:limit}---are formally verified in Lean~4.35.0
-with Mathlib in the accompanying \nolinkurl{lean/} package
-(\texttt{WoodallQuarter}: $27$ source files, $4{,}848$ lines, zero
-\texttt{sorry}, zero custom axioms, and zero \texttt{native\_decide}).
-All $39$ explicitly audited targets, including six definitional
-(\texttt{rfl}) Mathlib specification gates and their conjunction
-\nolinkurl{WoodallQuarter.Audit.verified_bundle}, depend only on the
-three standard axioms \texttt{propext}, \texttt{Classical.choice}, and
-\texttt{Quot.sound}. The package compiles cleanly with
-\texttt{lake {-}{-}wfail build} ($0$ warnings), and the exported proof
-archive (\nolinkurl{woodall_quarter_export.ndjson.gz}, $24{,}976$
-declarations) is replayed with zero errors by
-\texttt{leanchecker {-}{-}from-export},
-\texttt{leanchecker-paranoid {-}{-}from-export}, and the independent
-Rust typechecker \texttt{nanoda\_bin}. Section~\ref{sec:three} remains
-proved analytically in the manuscript and checked on Eriksson's
-42-vertex example by \nolinkurl{verify_woodall_quarter_bound.py}.
+give an original ideal missed by the color. Thus even when all tight dicuts are sink stars,
+the cut inequalities can admit a partition that cannot be
+realized, while a different partition gives a full packing.
 
 \section*{Author contributions and use of AI}
 Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript drafting.
 
+\begingroup
+\small
 \begin{thebibliography}{99}
 
 \bibitem{acz}
@@ -1584,7 +1506,7 @@ Cosigning crossing families and outer-planar gadgets,
 \bibitem{clr}
 G. Cornu\'ejols, S. Liu, and R. Ravi,
 Approximately packing dijoins via nowhere-zero flows,
-\emph{Combinatorica} \textbf{45} (2025), no.~3, Paper~32, 1--23,
+\emph{Combinatorica} \textbf{45} (2025), no.~3, Paper~32, 23~pp.,
 \doi{10.1007/s00493-025-00159-x} (\arxiv{2311.04337v2}).
 
 \bibitem{edmonds}
@@ -1595,7 +1517,7 @@ Algorithmics Press, 1973, pp.~91--96.
 \bibitem{eriksson}
 L. Eriksson, Automatic Hall Surplus, Exact Tropical Farkas Duality,
 and the Sharp $(\tau,\rho)$ Realizability Phase Boundary for
-Woodall's Conjecture, AIRR working paper
+Woodall's Conjecture, AIRR
 \href{https://airr.science/papers/ARR-2026-2X9SNW6SCQ801TVZ/}{ARR-2026-2X9SNW6SCQ801TVZ},
 December 6, 2026.
 
@@ -1604,6 +1526,11 @@ P. Feofiloff and D. H. Younger,
 Directed cut transversal packing for source-sink connected graphs,
 \emph{Combinatorica} \textbf{7} (1987), no.~3, 255--263,
 \doi{10.1007/BF02579302}.
+
+\bibitem{flowcalc}
+Graph-Theory-AI, Woodall's conjecture, Phase~2, \S1,
+\emph{Graph-Theory-LLM-Proofs},
+\href{https://github.com/graph-theory-AI/Graph-Theory-LLM-Proofs/blob/346c3b2a7166fac13e12bda4bea4f7588f4ec9f7/attacks_landmark/woodalls_conjecture/output.md#L33-L54}{public calculation, 2 December 2026}.
 
 \bibitem{jafari}
 A. Jafari, The Modular Nash--Williams Theorem,
@@ -1622,7 +1549,7 @@ pp.~677--688, \doi{10.1007/11682462_62}.
 
 \bibitem{ly}
 C. L. Lucchesi and D. H. Younger, A minimax theorem for directed graphs,
-\emph{J. London Math. Soc. (2)} \textbf{17} (1978), no.~3, 369--374.
+\emph{J. London Math. Soc. (2)} \textbf{17} (1978), no.~3, 369--374, \doi{10.1112/jlms/s2-17.3.369}.
 
 \bibitem{pw}
 Q. Peng and P. Wu, Disconnected residuals in planar dijoin packings,
@@ -1630,20 +1557,21 @@ Zenodo preprint, \doi{10.5281/zenodo.25025200} (December 10, 2026).
 
 \bibitem{sch80}
 A. Schrijver, A counterexample to a conjecture of Edmonds and Giles,
-\emph{Discrete Math.} \textbf{32} (1980), no.~2, 213--214.
+\emph{Discrete Math.} \textbf{32} (1980), no.~2, 213--214, \doi{10.1016/0012-365X(80)90057-6}.
 
 \bibitem{sch82}
 A. Schrijver, Min-max relations for directed graphs,
-\emph{Ann. Discrete Math.} \textbf{16} (1982), 261--280.
+\emph{Ann. Discrete Math.} \textbf{16} (1982), 261--280, \doi{10.1016/S0304-0208(08)72456-3}.
 
 \bibitem{seymour}
 P. D. Seymour, Nowhere-zero 6-flows,
-\emph{J. Combin. Theory Ser. B} \textbf{30} (1981), no.~2, 130--135.
+\emph{J. Combin. Theory Ser. B} \textbf{30} (1981), no.~2, 130--135, \doi{10.1016/0095-8956(81)90058-7}.
 
 \bibitem{woodall}
 D. R. Woodall, Menger and K\"onig systems, in
 \emph{Theory and Applications of Graphs} (Y. Alavi and D. R. Lick, eds.),
-Lecture Notes in Math. \textbf{642}, Springer, 1978, pp.~620--635.
+Lecture Notes in Math. \textbf{642}, Springer, 1978, pp.~620--635, \doi{10.1007/BFb0070416}.
 
 \end{thebibliography}
+\endgroup
 \end{document}

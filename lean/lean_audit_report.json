@@ -1,7 +1,40 @@
 {
-  "archive_sha256": "08ea6edd2cc31ff6303df2daea0e8a7dd55467ea9aeb1ceacaa1f2c6aeb75708",
+  "archive_sha256": "833d7661d1bf5b0a6de362864cc32de5bccedb0ff5ba4e79ffd39cf5fd79aada",
   "axioms": {
+    "WoodallQuarter.Audit.spec_gate_abstract_repeat_partition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Audit.spec_gate_complete_bipartite_limit": [
+      "propext"
+    ],
+    "WoodallQuarter.Audit.spec_gate_complete_bipartite_sharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "WoodallQuarter.Audit.spec_gate_edmonds_branching_theorem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Audit.spec_gate_eight_packing_same_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Audit.spec_gate_eight_packing_separated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Audit.spec_gate_eriksson_all_source_sets": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Audit.spec_gate_eriksson_fractional_separator": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -11,7 +44,77 @@
       "Quot.sound",
       "propext"
     ],
+    "WoodallQuarter.Audit.spec_gate_fractional_all_roots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Audit.spec_gate_fractional_prescribed_root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Audit.spec_gate_free_repeat_stars": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Audit.spec_gate_height_two_reduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Audit.spec_gate_minimal_normalized_failure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Audit.spec_gate_minimum_separated_five_shores": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Audit.spec_gate_one_color_hall": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Audit.spec_gate_path_exchange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Audit.spec_gate_planar_map_duality": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Audit.spec_gate_plane_duality_three_orders": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Audit.spec_gate_repeat_test_equivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "WoodallQuarter.Audit.spec_gate_rooted_tree_marginal_and_coloring": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Audit.spec_gate_simultaneous_multigraph": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Audit.spec_gate_source_regularization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Audit.spec_gate_tight_dicut_gluing": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -36,6 +139,45 @@
       "Quot.sound",
       "propext"
     ],
+    "WoodallQuarter.Bipartite.integer_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Bipartite.perfect": [
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Bipartite.sharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Bipartite.upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Coexistence.qualifies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Coincident.family": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Coincident.no_strict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Coincident.same_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "WoodallQuarter.Dual.duality_uncrossing": [
       "Classical.choice",
       "Quot.sound",
@@ -46,7 +188,383 @@
       "Quot.sound",
       "propext"
     ],
+    "WoodallQuarter.Eriksson.all_cuts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Eriksson.all_ideals": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Eriksson.all_tests": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Eriksson.exact_three": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Eriksson.five_arcs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Eriksson.inward": [
+      "propext"
+    ],
+    "WoodallQuarter.Eriksson.local_test": [],
+    "WoodallQuarter.Eriksson.no_prescribed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Eriksson.no_shares": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Eriksson.number_of_shores": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Eriksson.only_stars": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Eriksson.outward": [
+      "propext"
+    ],
+    "WoodallQuarter.Eriksson.sees": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Eriksson.singleton_minimizers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Eriksson.six_le_five": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Eriksson.tight_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Incidence.abstract_partition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Incidence.cut_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Incidence.exchange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Incidence.factor_hits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Incidence.free_stars": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Incidence.hall": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Incidence.individual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Incidence.necessary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Incidence.normalized_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Incidence.packing_repeat_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Incidence.realization_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Incidence.realized_packing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Incidence.regular_three": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Incidence.residual_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Incidence.supermodular": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Incidence.two_ends": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Normalize.bipartite_stars": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Normalize.cycles": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Normalize.degrees": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Normalize.glue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Normalize.height_project": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Normalize.height_wide": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Normalize.internal_side": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Normalize.normalize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Normalize.quotient_stars": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Normalize.regular_project": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Normalize.regular_wide": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Normalize.smaller": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Normalize.smallest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Normalize.wide_quotient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Partition.class_integral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Partition.split_base": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Partition.whole_common": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Partition.whole_profile": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Plane.circuit_cut": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Plane.circulation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Plane.cut_live": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Plane.feedback": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Plane.from_rotation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Plane.girth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Plane.minimal_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Plane.spans_map": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Plane.telescope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Plane.tension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Plane.three_orders": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.RingGraph.acyclic": [
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.RingGraph.available": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.RingGraph.connected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.RingGraph.full": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.RingGraph.minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.RingGraph.no_five": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.RingGraph.projected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.RingGraph.simultaneous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.RingGraph.terminal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "WoodallQuarter.Separation.alternative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Strict.remainder": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Strict.separate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Strict.strict_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Strict.strict_charge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Strict.strict_fractional": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.Strict.strict_tree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.abstract_repeat_partition": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -57,6 +575,16 @@
       "propext"
     ],
     "WoodallQuarter.charge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.complete_bipartite_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.complete_bipartite_sharp": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -81,7 +609,27 @@
       "Quot.sound",
       "propext"
     ],
+    "WoodallQuarter.eight_packing_same_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.eight_packing_separated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "WoodallQuarter.eligible_full_packing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.eriksson_all_source_sets": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.eriksson_fractional_separator": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -101,7 +649,32 @@
       "Quot.sound",
       "propext"
     ],
+    "WoodallQuarter.fractional_all_roots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "WoodallQuarter.fractional_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.fractional_prescribed_root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.free_repeat_stars": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.height_two_reduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.minimal_normalized_failure": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -111,7 +684,17 @@
       "Quot.sound",
       "propext"
     ],
+    "WoodallQuarter.minimum_separated_five_shores": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "WoodallQuarter.mixed_two_cut": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.one_color_hall": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -122,6 +705,21 @@
       "propext"
     ],
     "WoodallQuarter.packing_le_cut": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.path_exchange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.planar_map_duality": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.plane_duality_three_orders": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -141,6 +739,11 @@
       "Quot.sound",
       "propext"
     ],
+    "WoodallQuarter.repeat_test_equivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "WoodallQuarter.reserve_coloring": [
       "Classical.choice",
       "Quot.sound",
@@ -156,12 +759,32 @@
       "Quot.sound",
       "propext"
     ],
+    "WoodallQuarter.simultaneous_multigraph": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "WoodallQuarter.source_iff_paths": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
+    "WoodallQuarter.source_regularization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "WoodallQuarter.source_strong": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.strict_extremal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "WoodallQuarter.tight_dicut_gluing": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -199,44 +822,171 @@
   },
   "build": {
     "exit_code": 0,
-    "seconds": 8.52,
+    "seconds": 7.82,
     "warnings": 0
   },
-  "elapsed_seconds": 171.29,
+  "elapsed_seconds": 197.12,
   "explicit_audit_targets": [
+    "WoodallQuarter.Audit.spec_gate_abstract_repeat_partition",
+    "WoodallQuarter.Audit.spec_gate_complete_bipartite_limit",
+    "WoodallQuarter.Audit.spec_gate_complete_bipartite_sharp",
     "WoodallQuarter.Audit.spec_gate_edmonds_branching_theorem",
+    "WoodallQuarter.Audit.spec_gate_eight_packing_same_tail",
+    "WoodallQuarter.Audit.spec_gate_eight_packing_separated",
+    "WoodallQuarter.Audit.spec_gate_eriksson_all_source_sets",
+    "WoodallQuarter.Audit.spec_gate_eriksson_fractional_separator",
     "WoodallQuarter.Audit.spec_gate_extremal_five_shores_theorem",
+    "WoodallQuarter.Audit.spec_gate_fractional_all_roots",
+    "WoodallQuarter.Audit.spec_gate_fractional_prescribed_root",
+    "WoodallQuarter.Audit.spec_gate_free_repeat_stars",
+    "WoodallQuarter.Audit.spec_gate_height_two_reduction",
+    "WoodallQuarter.Audit.spec_gate_minimal_normalized_failure",
+    "WoodallQuarter.Audit.spec_gate_minimum_separated_five_shores",
+    "WoodallQuarter.Audit.spec_gate_one_color_hall",
+    "WoodallQuarter.Audit.spec_gate_path_exchange",
+    "WoodallQuarter.Audit.spec_gate_planar_map_duality",
+    "WoodallQuarter.Audit.spec_gate_plane_duality_three_orders",
+    "WoodallQuarter.Audit.spec_gate_repeat_test_equivalence",
     "WoodallQuarter.Audit.spec_gate_rooted_tree_marginal_and_coloring",
+    "WoodallQuarter.Audit.spec_gate_simultaneous_multigraph",
+    "WoodallQuarter.Audit.spec_gate_source_regularization",
+    "WoodallQuarter.Audit.spec_gate_tight_dicut_gluing",
     "WoodallQuarter.Audit.spec_gate_woodall_quarter_bound",
     "WoodallQuarter.Audit.spec_gate_woodall_tau_ge_2_two_dijoins",
     "WoodallQuarter.Audit.spec_gate_woodall_tau_ge_9_three_dijoins",
     "WoodallQuarter.Audit.verified_bundle",
+    "WoodallQuarter.Bipartite.integer_limit",
+    "WoodallQuarter.Bipartite.perfect",
+    "WoodallQuarter.Bipartite.sharp",
+    "WoodallQuarter.Bipartite.upper",
+    "WoodallQuarter.Coexistence.qualifies",
+    "WoodallQuarter.Coincident.family",
+    "WoodallQuarter.Coincident.no_strict",
+    "WoodallQuarter.Coincident.same_tail",
     "WoodallQuarter.Dual.duality_uncrossing",
     "WoodallQuarter.Dual.real_tree_estimate",
+    "WoodallQuarter.Eriksson.all_cuts",
+    "WoodallQuarter.Eriksson.all_ideals",
+    "WoodallQuarter.Eriksson.all_tests",
+    "WoodallQuarter.Eriksson.exact_three",
+    "WoodallQuarter.Eriksson.five_arcs",
+    "WoodallQuarter.Eriksson.inward",
+    "WoodallQuarter.Eriksson.local_test",
+    "WoodallQuarter.Eriksson.no_prescribed",
+    "WoodallQuarter.Eriksson.no_shares",
+    "WoodallQuarter.Eriksson.number_of_shores",
+    "WoodallQuarter.Eriksson.only_stars",
+    "WoodallQuarter.Eriksson.outward",
+    "WoodallQuarter.Eriksson.sees",
+    "WoodallQuarter.Eriksson.singleton_minimizers",
+    "WoodallQuarter.Eriksson.six_le_five",
+    "WoodallQuarter.Eriksson.tight_count",
+    "WoodallQuarter.Incidence.abstract_partition",
+    "WoodallQuarter.Incidence.cut_count",
+    "WoodallQuarter.Incidence.exchange",
+    "WoodallQuarter.Incidence.factor_hits",
+    "WoodallQuarter.Incidence.free_stars",
+    "WoodallQuarter.Incidence.hall",
+    "WoodallQuarter.Incidence.individual",
+    "WoodallQuarter.Incidence.necessary",
+    "WoodallQuarter.Incidence.normalized_bound",
+    "WoodallQuarter.Incidence.packing_repeat_iff",
+    "WoodallQuarter.Incidence.realization_iff",
+    "WoodallQuarter.Incidence.realized_packing",
+    "WoodallQuarter.Incidence.regular_three",
+    "WoodallQuarter.Incidence.residual_iff",
+    "WoodallQuarter.Incidence.supermodular",
+    "WoodallQuarter.Incidence.two_ends",
+    "WoodallQuarter.Normalize.bipartite_stars",
+    "WoodallQuarter.Normalize.cycles",
+    "WoodallQuarter.Normalize.degrees",
+    "WoodallQuarter.Normalize.glue",
+    "WoodallQuarter.Normalize.height_project",
+    "WoodallQuarter.Normalize.height_wide",
+    "WoodallQuarter.Normalize.internal_side",
+    "WoodallQuarter.Normalize.normalize",
+    "WoodallQuarter.Normalize.quotient_stars",
+    "WoodallQuarter.Normalize.regular_project",
+    "WoodallQuarter.Normalize.regular_wide",
+    "WoodallQuarter.Normalize.smaller",
+    "WoodallQuarter.Normalize.smallest",
+    "WoodallQuarter.Normalize.wide_quotient",
+    "WoodallQuarter.Partition.class_integral",
+    "WoodallQuarter.Partition.split_base",
+    "WoodallQuarter.Partition.whole_common",
+    "WoodallQuarter.Partition.whole_profile",
+    "WoodallQuarter.Plane.circuit_cut",
+    "WoodallQuarter.Plane.circulation",
+    "WoodallQuarter.Plane.cut_live",
+    "WoodallQuarter.Plane.feedback",
+    "WoodallQuarter.Plane.from_rotation",
+    "WoodallQuarter.Plane.girth",
+    "WoodallQuarter.Plane.minimal_iff",
+    "WoodallQuarter.Plane.spans_map",
+    "WoodallQuarter.Plane.telescope",
+    "WoodallQuarter.Plane.tension",
+    "WoodallQuarter.Plane.three_orders",
+    "WoodallQuarter.RingGraph.acyclic",
+    "WoodallQuarter.RingGraph.available",
+    "WoodallQuarter.RingGraph.connected",
+    "WoodallQuarter.RingGraph.full",
+    "WoodallQuarter.RingGraph.minimum",
+    "WoodallQuarter.RingGraph.no_five",
+    "WoodallQuarter.RingGraph.projected",
+    "WoodallQuarter.RingGraph.simultaneous",
+    "WoodallQuarter.RingGraph.terminal",
     "WoodallQuarter.Separation.alternative",
+    "WoodallQuarter.Strict.remainder",
+    "WoodallQuarter.Strict.separate",
+    "WoodallQuarter.Strict.strict_budget",
+    "WoodallQuarter.Strict.strict_charge",
+    "WoodallQuarter.Strict.strict_fractional",
+    "WoodallQuarter.Strict.strict_tree",
+    "WoodallQuarter.abstract_repeat_partition",
     "WoodallQuarter.boundary_rounding",
     "WoodallQuarter.charge",
+    "WoodallQuarter.complete_bipartite_limit",
+    "WoodallQuarter.complete_bipartite_sharp",
     "WoodallQuarter.count_marks",
     "WoodallQuarter.cycle_approximation",
     "WoodallQuarter.edmonds",
     "WoodallQuarter.edmonds_branching_theorem",
+    "WoodallQuarter.eight_packing_same_tail",
+    "WoodallQuarter.eight_packing_separated",
     "WoodallQuarter.eligible_full_packing",
+    "WoodallQuarter.eriksson_all_source_sets",
+    "WoodallQuarter.eriksson_fractional_separator",
     "WoodallQuarter.extremal",
     "WoodallQuarter.extremal_five_shores_theorem",
     "WoodallQuarter.fractional",
+    "WoodallQuarter.fractional_all_roots",
     "WoodallQuarter.fractional_limit",
+    "WoodallQuarter.fractional_prescribed_root",
+    "WoodallQuarter.free_repeat_stars",
+    "WoodallQuarter.height_two_reduction",
+    "WoodallQuarter.minimal_normalized_failure",
     "WoodallQuarter.minimum_exists",
+    "WoodallQuarter.minimum_separated_five_shores",
     "WoodallQuarter.mixed_two_cut",
+    "WoodallQuarter.one_color_hall",
     "WoodallQuarter.packing_iff",
     "WoodallQuarter.packing_le_cut",
+    "WoodallQuarter.path_exchange",
+    "WoodallQuarter.planar_map_duality",
+    "WoodallQuarter.plane_duality_three_orders",
     "WoodallQuarter.quarter",
     "WoodallQuarter.quarter_dijoins",
     "WoodallQuarter.reduce_failure",
+    "WoodallQuarter.repeat_test_equivalence",
     "WoodallQuarter.reserve_coloring",
     "WoodallQuarter.rooted_pairing",
     "WoodallQuarter.rooted_tree_marginal_and_coloring",
+    "WoodallQuarter.simultaneous_multigraph",
     "WoodallQuarter.source_iff_paths",
+    "WoodallQuarter.source_regularization",
     "WoodallQuarter.source_strong",
+    "WoodallQuarter.strict_extremal",
+    "WoodallQuarter.tight_dicut_gluing",
     "WoodallQuarter.tree_estimate",
     "WoodallQuarter.two_colors",
     "WoodallQuarter.uncross",
@@ -250,16 +1000,16 @@
       "Quot.sound",
       "propext"
     ],
-    "bytes": 136816124,
+    "bytes": 155618082,
     "decl_counts": {
       "axiom": 3,
-      "ctors": 774,
-      "def": 5789,
+      "ctors": 778,
+      "def": 6055,
       "opaque": 18,
       "quot": 4,
-      "recs": 694,
-      "thm": 17002,
-      "types": 692
+      "recs": 698,
+      "thm": 17960,
+      "types": 696
     },
     "exporter": {
       "name": "lean4export",
@@ -270,43 +1020,170 @@
     },
     "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
     "lean_version": "4.35.0",
-    "lines": 2552062,
-    "seconds": 31.06,
-    "sha256": "ec114400aeea9165578f5c1b768784e993eaa1d83d59b07e369579c476d93fa6",
+    "lines": 2908688,
+    "seconds": 31.27,
+    "sha256": "062156853a95f24d8910e4226dc00b98edbffbccbd915a2bf842317497332220",
     "targets": [
+      "WoodallQuarter.Audit.spec_gate_abstract_repeat_partition",
+      "WoodallQuarter.Audit.spec_gate_complete_bipartite_limit",
+      "WoodallQuarter.Audit.spec_gate_complete_bipartite_sharp",
       "WoodallQuarter.Audit.spec_gate_edmonds_branching_theorem",
+      "WoodallQuarter.Audit.spec_gate_eight_packing_same_tail",
+      "WoodallQuarter.Audit.spec_gate_eight_packing_separated",
+      "WoodallQuarter.Audit.spec_gate_eriksson_all_source_sets",
+      "WoodallQuarter.Audit.spec_gate_eriksson_fractional_separator",
       "WoodallQuarter.Audit.spec_gate_extremal_five_shores_theorem",
+      "WoodallQuarter.Audit.spec_gate_fractional_all_roots",
+      "WoodallQuarter.Audit.spec_gate_fractional_prescribed_root",
+      "WoodallQuarter.Audit.spec_gate_free_repeat_stars",
+      "WoodallQuarter.Audit.spec_gate_height_two_reduction",
+      "WoodallQuarter.Audit.spec_gate_minimal_normalized_failure",
+      "WoodallQuarter.Audit.spec_gate_minimum_separated_five_shores",
+      "WoodallQuarter.Audit.spec_gate_one_color_hall",
+      "WoodallQuarter.Audit.spec_gate_path_exchange",
+      "WoodallQuarter.Audit.spec_gate_planar_map_duality",
+      "WoodallQuarter.Audit.spec_gate_plane_duality_three_orders",
+      "WoodallQuarter.Audit.spec_gate_repeat_test_equivalence",
       "WoodallQuarter.Audit.spec_gate_rooted_tree_marginal_and_coloring",
+      "WoodallQuarter.Audit.spec_gate_simultaneous_multigraph",
+      "WoodallQuarter.Audit.spec_gate_source_regularization",
+      "WoodallQuarter.Audit.spec_gate_tight_dicut_gluing",
       "WoodallQuarter.Audit.spec_gate_woodall_quarter_bound",
       "WoodallQuarter.Audit.spec_gate_woodall_tau_ge_2_two_dijoins",
       "WoodallQuarter.Audit.spec_gate_woodall_tau_ge_9_three_dijoins",
       "WoodallQuarter.Audit.verified_bundle",
+      "WoodallQuarter.Bipartite.integer_limit",
+      "WoodallQuarter.Bipartite.perfect",
+      "WoodallQuarter.Bipartite.sharp",
+      "WoodallQuarter.Bipartite.upper",
+      "WoodallQuarter.Coexistence.qualifies",
+      "WoodallQuarter.Coincident.family",
+      "WoodallQuarter.Coincident.no_strict",
+      "WoodallQuarter.Coincident.same_tail",
       "WoodallQuarter.Dual.duality_uncrossing",
       "WoodallQuarter.Dual.real_tree_estimate",
+      "WoodallQuarter.Eriksson.all_cuts",
+      "WoodallQuarter.Eriksson.all_ideals",
+      "WoodallQuarter.Eriksson.all_tests",
+      "WoodallQuarter.Eriksson.exact_three",
+      "WoodallQuarter.Eriksson.five_arcs",
+      "WoodallQuarter.Eriksson.inward",
+      "WoodallQuarter.Eriksson.local_test",
+      "WoodallQuarter.Eriksson.no_prescribed",
+      "WoodallQuarter.Eriksson.no_shares",
+      "WoodallQuarter.Eriksson.number_of_shores",
+      "WoodallQuarter.Eriksson.only_stars",
+      "WoodallQuarter.Eriksson.outward",
+      "WoodallQuarter.Eriksson.sees",
+      "WoodallQuarter.Eriksson.singleton_minimizers",
+      "WoodallQuarter.Eriksson.six_le_five",
+      "WoodallQuarter.Eriksson.tight_count",
+      "WoodallQuarter.Incidence.abstract_partition",
+      "WoodallQuarter.Incidence.cut_count",
+      "WoodallQuarter.Incidence.exchange",
+      "WoodallQuarter.Incidence.factor_hits",
+      "WoodallQuarter.Incidence.free_stars",
+      "WoodallQuarter.Incidence.hall",
+      "WoodallQuarter.Incidence.individual",
+      "WoodallQuarter.Incidence.necessary",
+      "WoodallQuarter.Incidence.normalized_bound",
+      "WoodallQuarter.Incidence.packing_repeat_iff",
+      "WoodallQuarter.Incidence.realization_iff",
+      "WoodallQuarter.Incidence.realized_packing",
+      "WoodallQuarter.Incidence.regular_three",
+      "WoodallQuarter.Incidence.residual_iff",
+      "WoodallQuarter.Incidence.supermodular",
+      "WoodallQuarter.Incidence.two_ends",
+      "WoodallQuarter.Normalize.bipartite_stars",
+      "WoodallQuarter.Normalize.cycles",
+      "WoodallQuarter.Normalize.degrees",
+      "WoodallQuarter.Normalize.glue",
+      "WoodallQuarter.Normalize.height_project",
+      "WoodallQuarter.Normalize.height_wide",
+      "WoodallQuarter.Normalize.internal_side",
+      "WoodallQuarter.Normalize.normalize",
+      "WoodallQuarter.Normalize.quotient_stars",
+      "WoodallQuarter.Normalize.regular_project",
+      "WoodallQuarter.Normalize.regular_wide",
+      "WoodallQuarter.Normalize.smaller",
+      "WoodallQuarter.Normalize.smallest",
+      "WoodallQuarter.Normalize.wide_quotient",
+      "WoodallQuarter.Partition.class_integral",
+      "WoodallQuarter.Partition.split_base",
+      "WoodallQuarter.Partition.whole_common",
+      "WoodallQuarter.Partition.whole_profile",
+      "WoodallQuarter.Plane.circuit_cut",
+      "WoodallQuarter.Plane.circulation",
+      "WoodallQuarter.Plane.cut_live",
+      "WoodallQuarter.Plane.feedback",
+      "WoodallQuarter.Plane.from_rotation",
+      "WoodallQuarter.Plane.girth",
+      "WoodallQuarter.Plane.minimal_iff",
+      "WoodallQuarter.Plane.spans_map",
+      "WoodallQuarter.Plane.telescope",
+      "WoodallQuarter.Plane.tension",
+      "WoodallQuarter.Plane.three_orders",
+      "WoodallQuarter.RingGraph.acyclic",
+      "WoodallQuarter.RingGraph.available",
+      "WoodallQuarter.RingGraph.connected",
+      "WoodallQuarter.RingGraph.full",
+      "WoodallQuarter.RingGraph.minimum",
+      "WoodallQuarter.RingGraph.no_five",
+      "WoodallQuarter.RingGraph.projected",
+      "WoodallQuarter.RingGraph.simultaneous",
+      "WoodallQuarter.RingGraph.terminal",
       "WoodallQuarter.Separation.alternative",
+      "WoodallQuarter.Strict.remainder",
+      "WoodallQuarter.Strict.separate",
+      "WoodallQuarter.Strict.strict_budget",
+      "WoodallQuarter.Strict.strict_charge",
+      "WoodallQuarter.Strict.strict_fractional",
+      "WoodallQuarter.Strict.strict_tree",
+      "WoodallQuarter.abstract_repeat_partition",
       "WoodallQuarter.boundary_rounding",
       "WoodallQuarter.charge",
+      "WoodallQuarter.complete_bipartite_limit",
+      "WoodallQuarter.complete_bipartite_sharp",
       "WoodallQuarter.count_marks",
       "WoodallQuarter.cycle_approximation",
       "WoodallQuarter.edmonds",
       "WoodallQuarter.edmonds_branching_theorem",
+      "WoodallQuarter.eight_packing_same_tail",
+      "WoodallQuarter.eight_packing_separated",
       "WoodallQuarter.eligible_full_packing",
+      "WoodallQuarter.eriksson_all_source_sets",
+      "WoodallQuarter.eriksson_fractional_separator",
       "WoodallQuarter.extremal",
       "WoodallQuarter.extremal_five_shores_theorem",
       "WoodallQuarter.fractional",
+      "WoodallQuarter.fractional_all_roots",
       "WoodallQuarter.fractional_limit",
+      "WoodallQuarter.fractional_prescribed_root",
+      "WoodallQuarter.free_repeat_stars",
+      "WoodallQuarter.height_two_reduction",
+      "WoodallQuarter.minimal_normalized_failure",
       "WoodallQuarter.minimum_exists",
+      "WoodallQuarter.minimum_separated_five_shores",
       "WoodallQuarter.mixed_two_cut",
+      "WoodallQuarter.one_color_hall",
       "WoodallQuarter.packing_iff",
       "WoodallQuarter.packing_le_cut",
+      "WoodallQuarter.path_exchange",
+      "WoodallQuarter.planar_map_duality",
+      "WoodallQuarter.plane_duality_three_orders",
       "WoodallQuarter.quarter",
       "WoodallQuarter.quarter_dijoins",
       "WoodallQuarter.reduce_failure",
+      "WoodallQuarter.repeat_test_equivalence",
       "WoodallQuarter.reserve_coloring",
       "WoodallQuarter.rooted_pairing",
       "WoodallQuarter.rooted_tree_marginal_and_coloring",
+      "WoodallQuarter.simultaneous_multigraph",
       "WoodallQuarter.source_iff_paths",
+      "WoodallQuarter.source_regularization",
       "WoodallQuarter.source_strong",
+      "WoodallQuarter.strict_extremal",
+      "WoodallQuarter.tight_dicut_gluing",
       "WoodallQuarter.tree_estimate",
       "WoodallQuarter.two_colors",
       "WoodallQuarter.uncross",
@@ -314,28 +1191,28 @@
       "WoodallQuarter.woodall_tau_ge_2_two_dijoins",
       "WoodallQuarter.woodall_tau_ge_9_three_dijoins"
     ],
-    "total_exported_decls": 24976
+    "total_exported_decls": 26212
   },
-  "file_count": 27,
+  "file_count": 53,
   "forbidden_constructs": 0,
   "leanchecker-paranoid_from_export": {
     "exit_code": 0,
     "output": "Lean default kernel accepts the solution",
-    "seconds": 44.15
+    "seconds": 57.23
   },
   "leanchecker_from_export": {
     "exit_code": 0,
     "output": "Lean default kernel accepts the solution",
-    "seconds": 35.17
+    "seconds": 45.0
   },
   "manifest_sha256": "2d3ee2fccfad378b3904e24a8e0a9fd10880c779da47ced7d5a50b379aacaf31",
   "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
   "nanoda_bin": {
-    "declarations": 24976,
+    "declarations": 26212,
     "errors": 0,
     "exit_code": 0,
-    "output": "axiom propext {a b : Prop} : Iff a b \u2192 Eq a b\n\naxiom Quot.sound.{u} {\u03b1 : Sort u} {r : \u03b1 \u2192 \u03b1 \u2192 Prop} {a b : \u03b1} : r a b \u2192 Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {\u03b1 : Sort u} : Nonempty \u03b1 \u2192 \u03b1\n\nChecked 24976 declarations with no errors",
-    "seconds": 7.21,
+    "output": "axiom propext {a b : Prop} : Iff a b \u2192 Eq a b\n\naxiom Quot.sound.{u} {\u03b1 : Sort u} {r : \u03b1 \u2192 \u03b1 \u2192 Prop} {a b : \u03b1} : r a b \u2192 Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {\u03b1 : Sort u} : Nonempty \u03b1 \u2192 \u03b1\n\nChecked 26212 declarations with no errors",
+    "seconds": 9.44,
     "threads": 6
   },
   "native_gates": [
@@ -344,13 +1221,37 @@
     "woodall_tau_ge_2_two_dijoins",
     "rooted_tree_marginal_and_coloring",
     "edmonds_branching_theorem",
-    "extremal_five_shores_theorem"
+    "extremal_five_shores_theorem",
+    "minimum_separated_five_shores",
+    "eight_packing_separated",
+    "eight_packing_same_tail",
+    "fractional_prescribed_root",
+    "fractional_all_roots",
+    "complete_bipartite_limit",
+    "complete_bipartite_sharp",
+    "plane_duality_three_orders",
+    "planar_map_duality",
+    "height_two_reduction",
+    "source_regularization",
+    "tight_dicut_gluing",
+    "abstract_repeat_partition",
+    "one_color_hall",
+    "free_repeat_stars",
+    "simultaneous_multigraph",
+    "minimal_normalized_failure",
+    "repeat_test_equivalence",
+    "path_exchange",
+    "eriksson_fractional_separator",
+    "eriksson_all_source_sets"
   ],
   "per_file_lines": {
     "WoodallQuarter.lean": 5,
-    "WoodallQuarter/Audit.lean": 188,
+    "WoodallQuarter/Audit.lean": 1000,
+    "WoodallQuarter/BasePartition.lean": 195,
     "WoodallQuarter/Charging.lean": 195,
     "WoodallQuarter/Coexistence.lean": 236,
+    "WoodallQuarter/Coincident.lean": 338,
+    "WoodallQuarter/CompleteBipartite.lean": 142,
     "WoodallQuarter/Components.lean": 257,
     "WoodallQuarter/CycleApproximation.lean": 207,
     "WoodallQuarter/CycleRounding.lean": 189,
@@ -358,28 +1259,54 @@
     "WoodallQuarter/DualCertificate.lean": 146,
     "WoodallQuarter/DualityUncrossing.lean": 294,
     "WoodallQuarter/EdmondsBranching.lean": 260,
+    "WoodallQuarter/ErikssonCuts.lean": 318,
+    "WoodallQuarter/ErikssonData.lean": 176,
+    "WoodallQuarter/ErikssonLP.lean": 89,
+    "WoodallQuarter/Exchange.lean": 75,
+    "WoodallQuarter/FaceWalks.lean": 92,
     "WoodallQuarter/Flows.lean": 202,
     "WoodallQuarter/Fractional.lean": 209,
     "WoodallQuarter/FractionalLimit.lean": 124,
+    "WoodallQuarter/FreeStars.lean": 112,
+    "WoodallQuarter/Gluing.lean": 154,
+    "WoodallQuarter/HeightTwo.lean": 144,
+    "WoodallQuarter/Incidence.lean": 227,
     "WoodallQuarter/LayeredExample.lean": 243,
-    "WoodallQuarter/Main.lean": 65,
+    "WoodallQuarter/Main.lean": 260,
     "WoodallQuarter/MainProofs.lean": 84,
     "WoodallQuarter/MarkCounting.lean": 201,
     "WoodallQuarter/MixedCut.lean": 199,
+    "WoodallQuarter/PlaneDual.lean": 237,
     "WoodallQuarter/RealDuality.lean": 248,
     "WoodallQuarter/RealTree.lean": 119,
     "WoodallQuarter/Reduction.lean": 160,
+    "WoodallQuarter/Regularize.lean": 201,
+    "WoodallQuarter/RepeatTest.lean": 115,
+    "WoodallQuarter/Residual.lean": 150,
+    "WoodallQuarter/RingCuts.lean": 238,
+    "WoodallQuarter/RingGraph.lean": 249,
+    "WoodallQuarter/RingLimit.lean": 248,
     "WoodallQuarter/RootedPairing.lean": 93,
+    "WoodallQuarter/SpecGate.lean": 636,
     "WoodallQuarter/SpecGates.lean": 128,
+    "WoodallQuarter/SplitBase.lean": 208,
+    "WoodallQuarter/StrictMarks.lean": 306,
+    "WoodallQuarter/StrictTree.lean": 293,
     "WoodallQuarter/StrongOrientation.lean": 110,
+    "WoodallQuarter/ThreeOrders.lean": 146,
+    "WoodallQuarter/TightClasses.lean": 181,
+    "WoodallQuarter/TightContractions.lean": 120,
     "WoodallQuarter/TreeCharging.lean": 228,
     "WoodallQuarter/TreeWeights.lean": 154
   },
   "reachable_modules": [
     "WoodallQuarter",
     "WoodallQuarter.Audit",
+    "WoodallQuarter.BasePartition",
     "WoodallQuarter.Charging",
     "WoodallQuarter.Coexistence",
+    "WoodallQuarter.Coincident",
+    "WoodallQuarter.CompleteBipartite",
     "WoodallQuarter.Components",
     "WoodallQuarter.CycleApproximation",
     "WoodallQuarter.CycleRounding",
@@ -387,28 +1314,54 @@
     "WoodallQuarter.DualCertificate",
     "WoodallQuarter.DualityUncrossing",
     "WoodallQuarter.EdmondsBranching",
+    "WoodallQuarter.ErikssonCuts",
+    "WoodallQuarter.ErikssonData",
+    "WoodallQuarter.ErikssonLP",
+    "WoodallQuarter.Exchange",
+    "WoodallQuarter.FaceWalks",
     "WoodallQuarter.Flows",
     "WoodallQuarter.Fractional",
     "WoodallQuarter.FractionalLimit",
+    "WoodallQuarter.FreeStars",
+    "WoodallQuarter.Gluing",
+    "WoodallQuarter.HeightTwo",
+    "WoodallQuarter.Incidence",
     "WoodallQuarter.LayeredExample",
     "WoodallQuarter.Main",
     "WoodallQuarter.MainProofs",
     "WoodallQuarter.MarkCounting",
     "WoodallQuarter.MixedCut",
+    "WoodallQuarter.PlaneDual",
     "WoodallQuarter.RealDuality",
     "WoodallQuarter.RealTree",
     "WoodallQuarter.Reduction",
+    "WoodallQuarter.Regularize",
+    "WoodallQuarter.RepeatTest",
+    "WoodallQuarter.Residual",
+    "WoodallQuarter.RingCuts",
+    "WoodallQuarter.RingGraph",
+    "WoodallQuarter.RingLimit",
     "WoodallQuarter.RootedPairing",
+    "WoodallQuarter.SpecGate",
     "WoodallQuarter.SpecGates",
+    "WoodallQuarter.SplitBase",
+    "WoodallQuarter.StrictMarks",
+    "WoodallQuarter.StrictTree",
     "WoodallQuarter.StrongOrientation",
+    "WoodallQuarter.ThreeOrders",
+    "WoodallQuarter.TightClasses",
+    "WoodallQuarter.TightContractions",
     "WoodallQuarter.TreeCharging",
     "WoodallQuarter.TreeWeights"
   ],
   "source_sha256": {
     "WoodallQuarter.lean": "d53483a66e6e92c0d4388dd18e15d2d9c7a3d435f1237670a56e2065537ae9ee",
-    "WoodallQuarter/Audit.lean": "7dddbb9689c83c9a27c95ec131411984011ec6fc6d9dea61e7fcab1ed39f6e76",
+    "WoodallQuarter/Audit.lean": "f54b51725225b14f6f9cbb0b4b8089d6cf6f3c9f0c8a63eeffcb58e057761713",
+    "WoodallQuarter/BasePartition.lean": "7c9d3871f8b47b579f14383f793676477a43984ea2509f90cb4d882bbba4b7c2",
     "WoodallQuarter/Charging.lean": "4403034be0f989883c67c6a90f8d52a6e3c64ca5dfb298117fd02f7cbbb097f1",
     "WoodallQuarter/Coexistence.lean": "a1891b00d7d856cf391901d9f5f259f7c206a0befda45df38f0ac15d01babae5",
+    "WoodallQuarter/Coincident.lean": "5e66eeee2e5718a47eb5faaa5ebc364dc25a14680cd8719649d8a5acefe0f914",
+    "WoodallQuarter/CompleteBipartite.lean": "326418aadc40db2f2e7d49f5ca93e6b49a0c6a35ed525dbdeb7ef2921bf1a65c",
     "WoodallQuarter/Components.lean": "eea77f660b03f87213281b7d9c011ff2842df6d1bfea30a94dbbdd0b165178f7",
     "WoodallQuarter/CycleApproximation.lean": "5c95bad34e473af504c678b7debb153957996cb0e5cf2ea0d6d9946d0b31f3ff",
     "WoodallQuarter/CycleRounding.lean": "3783da8ef654af472a833dffaaaffb34c4e7ae51c45ec42124d9369de465ac4b",
@@ -416,23 +1369,46 @@
     "WoodallQuarter/DualCertificate.lean": "5287a426c2b534474c22e2717836c9de19df19ab5552fa65f35651ea4bccd070",
     "WoodallQuarter/DualityUncrossing.lean": "60386683d8b487ffdca27974ac2cb11fde149aa43807209c8c97ba83ee4d9cc1",
     "WoodallQuarter/EdmondsBranching.lean": "e91a6356187e45292ae6ea99a1be4a021604af6d72fb30ba2a97804d9ddf08ac",
+    "WoodallQuarter/ErikssonCuts.lean": "668c3350fa3fd5ad232a585bf1ac244c614ec0e352be99de83d0103cd6e45e57",
+    "WoodallQuarter/ErikssonData.lean": "44d0dc7204e97c0b20f6f4e0868009d2a907fe9d1a2202c5f1f4461f354262e6",
+    "WoodallQuarter/ErikssonLP.lean": "0f06f5020cf2cf6e95f7d59e91106d825e10ef4543c60012d298051ed470c88a",
+    "WoodallQuarter/Exchange.lean": "1f91a7ef522347c9b035f2c72f06d3c687908578b2bc05093ed4da15ad55b8ef",
+    "WoodallQuarter/FaceWalks.lean": "fce8cf591293a84e1928afcf27fc7112905578db591cb033bd65150dc6cba717",
     "WoodallQuarter/Flows.lean": "3762f3d7331f36f5b5e2ba2c2c5f7661d203eb4aef73d8a4f55235febdb50dc9",
     "WoodallQuarter/Fractional.lean": "94eb84f9f5fd8ac10190f58ad7f8cc744278e397f31653da76d439fbba6af80d",
     "WoodallQuarter/FractionalLimit.lean": "65f8d4fc346e1ee5bcd3205bfb56179a14e199767415327825e377966c8de02c",
+    "WoodallQuarter/FreeStars.lean": "511ed7e3cec93439e06a4d741d51f23fad5369506aa5aba3f0ecd57db2f64365",
+    "WoodallQuarter/Gluing.lean": "c5decc16ffcfbd9b9769970fead736dc2405491d16e169de655885485fab3808",
+    "WoodallQuarter/HeightTwo.lean": "350a8b124199094a4dcf08e9939dd17c59c0ce1b2a173abfe544a80dea266f11",
+    "WoodallQuarter/Incidence.lean": "cff96cf1aaf0d9340ccec4a0392e1c56c531949b94133712c0de21c7ff4d5986",
     "WoodallQuarter/LayeredExample.lean": "66dfb3e7808704a817f8905a9d109866a77852eff7ba5bdf41cd09c72d16e3e1",
-    "WoodallQuarter/Main.lean": "5d54f57db277d97741978993cd9400d28ce75a83c51930483a904360cc21f620",
+    "WoodallQuarter/Main.lean": "88c893e215af68095a947a163110d0460fea34c4d6a8947a9c1535d53cacd1dc",
     "WoodallQuarter/MainProofs.lean": "2871a37db16c2aedff59f33e677d86cfc7a2ad592af9509262da9d57f325917c",
     "WoodallQuarter/MarkCounting.lean": "4a007d6bd56a62b417397d65d488a718f9836de2cbdc92409764786b9be890c4",
     "WoodallQuarter/MixedCut.lean": "dee634a1a8388772da30c68072e2e6157c40357a1e69ea7c9aeb664a697007be",
+    "WoodallQuarter/PlaneDual.lean": "0239a8e3885348ae5572c08450124c9efe78d3ddc2f7dea0596e1bee606b09bc",
     "WoodallQuarter/RealDuality.lean": "072a8ee83ac25186c479a5f15af0051a2a21e95f9aaede4f729541f49fd7fea7",
     "WoodallQuarter/RealTree.lean": "ea53fb0018a007f738068d4d40daa36d4f3c26afe931c2579cbb570229df3ea0",
     "WoodallQuarter/Reduction.lean": "896faa440ff5af39c8c83fce0a220d841bad0a142249a74600667640db80d98b",
+    "WoodallQuarter/Regularize.lean": "06213746d9df4bacf209e13b36c4dff074aa73aed1b2f272adf5f0ce2056d452",
+    "WoodallQuarter/RepeatTest.lean": "daa0c7b359e9129dbf00eeb3d5bfb08a8566538931ee8a5c4fb4d3b7b608acc4",
+    "WoodallQuarter/Residual.lean": "44c4300e7d86a6452b18ac73183eaf34d701b9c83fa94d29f5e57d2cce04d3e4",
+    "WoodallQuarter/RingCuts.lean": "7dccb9058aea5fb81a598bc4e0289328fddd77093683f788053ce542900f1d05",
+    "WoodallQuarter/RingGraph.lean": "609a5d225917e5a09a07486597d76d01e2da424f6680144f6e76996ae0feb338",
+    "WoodallQuarter/RingLimit.lean": "a45c1694a3e1a4b1f9841ba7cd6f137045321228a0b8329c1c0678b8b5fc6055",
     "WoodallQuarter/RootedPairing.lean": "914314680ca5be52a319db423224e2c60a97574f03453968ffd9e48a828794a4",
+    "WoodallQuarter/SpecGate.lean": "46bccd3b7be4463f0336227a257553509200968c8fcb6d1440d00174a2a725e2",
     "WoodallQuarter/SpecGates.lean": "8e54f931b48cd91540d53fb5b801d5003fa0776df47196327482435f57fb0d7a",
+    "WoodallQuarter/SplitBase.lean": "ac6b1441098fc2b646bd3da029623dca660ff52bd01b85153a50672d4535226a",
+    "WoodallQuarter/StrictMarks.lean": "e9ef0b4ee6cd074b190689f84019cad88c023897535a61b20aba8f7d3b62fc84",
+    "WoodallQuarter/StrictTree.lean": "7551729968ac83bcaeefd4fc58936cbeaef9663e214d3d6f1b35e0c0ff7fdc24",
     "WoodallQuarter/StrongOrientation.lean": "c38107281dab782bfaad82db0948db8592070e35581c07c94ee8186f1152c5f1",
+    "WoodallQuarter/ThreeOrders.lean": "34b0a0ff3fcef8f4e083d6edd57f41b069d3a3a2a93610998209f3f76cc5e12e",
+    "WoodallQuarter/TightClasses.lean": "83d6c021a9077fc96f1c70e5b2b3f3743f3957549dd9299a2cce6c67e0377af9",
+    "WoodallQuarter/TightContractions.lean": "13cda6323a9e75d5e02b16a26950e432cccd8f0eecab1401da4b43d35de2fae3",
     "WoodallQuarter/TreeCharging.lean": "22ce637cf1eba39427cf260d70d68505903c87ab766f4e6929c27e651e65c973",
     "WoodallQuarter/TreeWeights.lean": "9ba9d374e89264b1992fce409398ea79f162a1fbcffe6be558a5a7de38b775dc"
   },
-  "static_targets": 39,
-  "total_lines": 4848
+  "static_targets": 166,
+  "total_lines": 11245
 }

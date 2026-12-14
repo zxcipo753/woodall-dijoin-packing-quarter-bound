@@ -9,3 +9,4 @@ release/
 POSTPUB*
 .lake/
 lean/.lake/
+*.ndjson.gz

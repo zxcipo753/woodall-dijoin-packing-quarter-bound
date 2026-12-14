@@ -1,6 +1,6 @@
 WoodallQuarter leanchecker --from-export
 Lean v4.35.0
-Export SHA-256: ec114400aeea9165578f5c1b768784e993eaa1d83d59b07e369579c476d93fa6
+Export SHA-256: 062156853a95f24d8910e4226dc00b98edbffbccbd915a2bf842317497332220
 Exit code: 0
-Seconds: 35.17
+Seconds: 45.0
 Lean default kernel accepts the solution
